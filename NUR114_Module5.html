@@ -181,7 +181,7 @@ const EM_BASICS = { title:"Emergency Basics", sub:"Airway, breathing, and circul
 
 Object.assign(QUIZ, {
 "em-abc":[
- {type:"dragdrop", stem:"Sort each client problem into the nursing diagnosis it fits best.", items:["Hemorrhage from an open femur fracture","Swollen tongue and stridor after a bee sting","Respirations of 6/min after heroin use","Ventricular fibrillation on the monitor","Water aspirated into the lungs after a near-drowning"], bins:["Fluid volume deficit","Decreased cardiac output","Airway or breathing problem"], correctBin:[0,1,2,1,2], why:"Bleeding is lost volume. V-fib is a pump/rhythm failure (decreased cardiac output). Stridor, respiratory depression, and aspirated water are airway, breathing-pattern, and gas-exchange problems."},
+ {type:"dragdrop", stem:"Sort each client problem into the nursing diagnosis it fits best.", items:["Hemorrhage from an open femur fracture","Swollen tongue and stridor after a bee sting","Respirations of 6/min after heroin use","Ventricular fibrillation on the monitor","Water aspirated into the lungs after a near-drowning"], bins:["Fluid volume deficit","Decreased cardiac output","Airway or breathing problem"], correctBin:[0,2,2,1,2], why:"Bleeding is lost volume. V-fib is a pump/rhythm failure (decreased cardiac output). Stridor, respiratory depression, and aspirated water are airway, breathing-pattern, and gas-exchange problems."},
  {stem:"A client was found unresponsive after taking a large amount of oxycodone. Respirations are 5/min and shallow; BP is 104/68. Which nursing diagnosis is the priority?", options:["Fluid volume deficit","Decreased cardiac output","Impaired breathing pattern","Risk for injury"], answer:2, why:"Opioids depress the respiratory drive, so the breathing pattern is the immediate threat. The BP is maintained, so circulation is not the first problem."},
  {type:"sata", stem:"Which factors are needed for adequate circulation? Select all that apply.", options:["Enough circulating volume","Vessel diameter that maintains pressure","A pump that moves blood to the tissues","A patent airway","Normal body temperature"], answers:[0,1,2], why:"Circulation depends on volume, vessel diameter, and perfusion from the pump. The airway is its own priority (A), and temperature affects many systems but is not one of the three circulation factors."},
  {stem:"Which finding best fits the nursing diagnosis impaired gas exchange rather than impaired airway clearance?", options:["Stridor with a swollen tongue","Gurgling from pooled secretions","Low PaO₂ with a patent airway after aspirating water during a near-drowning","Snoring respirations in an unconscious client"], answer:2, why:"After aspiration, air moves through an open airway but water in the alveoli blocks oxygen from crossing into the blood — impaired gas exchange. Stridor, gurgling, and snoring all point to an obstructed airway."},
@@ -257,6 +257,7 @@ const IICP_UNIT = { title:"Increased Intracranial Pressure", sub:"The closed box
     ["8, 9 &amp; 10<br><em>together</em>","Reflex","Gag reflex; brush the cornea with sterile gauze (corneal reflex); tap the forehead — the eyes should blink to protect","<strong>Unresponsive</strong> — no response to voice, touch, or pain; only reflexes are left to test"]
    ]}},
    {p:"Steps 6 and 7 are done together, and steps 8, 9, and 10 are done together. Steps 8–10 test <strong>brainstem reflexes</strong> in a client who does not respond to verbal, tactile, or painful stimuli."},
+   {list:["<strong>Alert</strong> = the client spoke — no further action needed · <strong>Lethargic</strong> = you keep having to touch (tactile and pain steps) · <strong>Unresponsive</strong> = only reflexes are left.","You <strong>can't chart \"unresponsive\"</strong> unless the painful stimuli were completed — the same applies if the client is sedated.","Does the client grimace or do anything in response to the pain? If not, move on to the Glasgow Coma Scale."]},
    {table:{head:["AVPU (rapid check)","Meaning"],rows:[
     ["<strong>A</strong>lert","Awake and oriented"],
     ["<strong>V</strong>erbal","Responds only when spoken to"],
@@ -2995,7 +2996,6 @@ Object.assign(QUIZ, {
 
   add("burns-types", [
     "<strong>Location matters</strong> (Saunders): head, neck, and chest → pulmonary complications · face → <strong>corneal abrasion</strong> · ears → <strong>auricular chondritis</strong> (cartilage infection) · hands and joints → aggressive therapy to prevent disability · perineum → contamination from urine/feces · circumferential limb → compartment syndrome · <strong>circumferential chest → can't expand the chest to ventilate</strong>.",
-    "<strong>Deep full thickness</strong> (Saunders): into fascia, muscle, bone, and tendon; black; sensation completely absent; eschar hard and inelastic; healing takes months and <strong>grafts are required</strong>. (Hinkle says amputation is likely for 4th-degree burns.)",
     "<strong>Prevention teaching</strong>: water heater no higher than <strong>120°F</strong> (48.9°C) — at 140°F, a scald burns in 5 seconds; smoke and CO detectors on every level.",
     "Scene: cool with water, never ice; remove jewelry and clothing that isn't stuck; cover with a clean, dry cloth — no ointments."
   ]);
@@ -3057,6 +3057,57 @@ Object.assign(QUIZ, {
 
   add("crisis-dv", [
     "Abuse red flags: bruises in different stages of healing, inconsistent explanations for injuries, poor eye contact, conflicting stories from the client and partner, urgency to leave. Interview the client <strong>privately</strong> and ask directly."
+  ]);
+})();
+
+// ===================== FROM HER ANNOTATED CLASS SLIDES (IICP lecture) — only items not already in the lessons =====================
+(function(){
+  const find = id => { const l = IICP_UNIT.lessons.find(x => x.id === id); if(!l) throw new Error("lesson not found: " + id); return l; };
+  const add = (id, items) => {
+    const l = find(id);
+    const blocks = [{h:"From your lecture notes"}, {list:items}];
+    const i = l.blocks.findIndex(b => b.hook);
+    if(i < 0) l.blocks.push(...blocks); else l.blocks.splice(i, 0, ...blocks);
+  };
+
+  add("iicp-mk", [
+    "What makes each part grow: <strong>brain tissue</strong> → tumor, cancer, edema, swelling (meningitis/encephalitis) · <strong>CSF</strong> → blockage of the pathways · <strong>blood</strong> → brain bleed, hypertension.",
+    "Autoregulation in everyday life: when you sneeze or put your head below your hips, the brain's vessels clamp down to keep blood from rushing in.",
+    "CSF drains down the neck into the spinal canal; shunting moves blood from the head to the jugular veins."
+  ]);
+
+  add("iicp-assess", [
+    "The GCS is <strong>subjective</strong> — not a complete science.",
+    "<strong>\"Coma\" is a layperson's term</strong> — don't use it; describe what the client does.",
+    "Locked-in syndrome: lights on, but the client can't communicate with the outside world — some communicate only by blinking."
+  ]);
+
+  add("iicp-signs", [
+    "Change in LOC is the <strong>first sign</strong>, but it can be masked by confusion or restlessness.",
+    "Assess pupils <strong>every hour</strong>. Reflex impairment is a <strong>late</strong> sign.",
+    "Seizures can happen anytime — and some clients never have one.",
+    "Vomiting without nausea is a late sign; it's projectile.",
+    "Brainstem levels (which posture or breathing pattern matches which level): your instructor said you <strong>won't be tested on these points</strong>. Know the direction instead — as pressure pushes down the brainstem, the assessment changes appear. The <strong>pons</strong> is the respiratory center (a change in breathing pattern is a late sign → ventilator); the <strong>medulla</strong> is the vital-sign center (HR and BP).",
+    "Cushing's triad: bradycardia = HR below 60. The widening pulse pressure (top number up, bottom number down) means pressure on the medulla — it <strong>requires a trend</strong>, more than one reading.",
+    "Neuro fever: no temperature regulation — Tylenol won't help; use ice/external cooling with continuous internal temperature monitoring.",
+    "ADH comes from the <strong>pituitary gland</strong>. DI: no ADH → excessive urination; a Foley is probably in — give fluids. SIADH: too much ADH → fluid volume overload, pulmonary edema. Herniation can shift the brain left to right or right to left."
+  ]);
+
+  add("iicp-cpp", [
+    "Ventriculostomy = the gold-standard drain into the ventricles (middle of the brain); the subarachnoid bolt and epidural monitor sit closer to the surface.",
+    "After the EVD is placed, the client should wake up. Keep the site sterile, dry, and intact, and keep others — including the client, if necessary — from touching it.",
+    "Normal drainage is clear with a hint of yellow and no sediment. Bloody/pink only at first; after that = brain bleed. Opaque = infection.",
+    "Worked examples from class: BP 225/110 → MAP (225 + 110 + 110) ÷ 3 = <strong>148</strong>; ICP 6 → CPP <strong>142</strong>. BP 83/32 → MAP (83 + 32 + 32) ÷ 3 = <strong>49</strong>; ICP 15 → CPP <strong>34</strong> (ischemia, close to necrosis).",
+    "<strong>No fast changes in BP</strong> for neuro clients.",
+    "Mannitol assumes the kidneys work — if they don't, another diuretic is added.",
+    "Calcium channel blockers are the first choice for high BP: <strong>nicardipine</strong> or <strong>clevidipine</strong>. Blood transfusion only if needed.",
+    "Restraints only if necessary; prevent coughing with a cough suppressant; temperature control matters because autoregulation is lost."
+  ]);
+
+  add("iicp-braindeath", [
+    "Caloric test: ice water instilled against the eardrum (through a small tube) — extremely painful; with brain death, the eyes don't move.",
+    "Doll's eye: hold the head and turn it — eyes rotate = good; eyes stay fixed = brain death.",
+    "Apnea test: off the ventilator for a couple of minutes, watching for any breath, then back on the vent."
   ]);
 })();
 
