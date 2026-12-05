@@ -3927,13 +3927,6 @@ Object.assign(QUIZ, {
 });
 
 // ===================== PRACTICE EXAMS & GAMES (placeholders) =====================
-const PRACTICE_EXAMS = { title:"Practice Exams", sub:"Two 60-question comprehensive practice exams for Exam 4.", lessons:[
-{ id:"m4px-soon", title:"Coming Soon", kicker:"Comprehensive practice exams",
-  blocks:[
-   {p:"Two <strong>60-question comprehensive practice exams</strong> covering dysrhythmias, heart failure, CAD, the other perfusion exemplars, and math will be added here."},
-   {hook:"Until then, use the 5-question quiz at the end of each lesson."}
-  ]}
-]};
 
 // ===================== GAMES =====================
 const GAMES = { title:"Games", sub:"Rhythm games, quick-tap and timed rounds, flashcards, matching boards, format drills, and branching scenarios.", lessons:[
@@ -8405,8 +8398,8 @@ const SKY_NOTES = { title:"Sky's Notes", sub:"", lessons: SKY_GUIDE.concat(SKY_W
 
 const MODULE = {
   num: 4,
-  units: [M4_OVERVIEW, REVIEW_113, PERF_FOUND, RHYTHMS, CAD_UNIT, HF_UNIT, CLOT_UNIT, BLOOD_UNIT, M4_MEDS, MED_MATH, M4_QUICKREF, M4_CHARTS, WORKSHEETS, SKY_NOTES, PRACTICE_EXAMS, GAMES],
-  colors: ["#34495e","#5d6d7e","#2e86c1","#c0392b","#d68910","#117864","#8e44ad","#943126","#1f618d","#186a3b","#7d6608","#1abc9c","#4a235a","#7f8c8d","#7b241c","#ca6f1e"],
+  units: [M4_OVERVIEW, REVIEW_113, PERF_FOUND, RHYTHMS, CAD_UNIT, HF_UNIT, CLOT_UNIT, BLOOD_UNIT, M4_MEDS, MED_MATH, M4_QUICKREF, M4_CHARTS, WORKSHEETS, SKY_NOTES, GAMES],
+  colors: ["#34495e","#5d6d7e","#2e86c1","#c0392b","#d68910","#117864","#8e44ad","#943126","#1f618d","#186a3b","#7d6608","#1abc9c","#4a235a","#7f8c8d","#ca6f1e"],
   topicGroups: [
     {key:"cardiac", label:"Cardiac: Foundations, Rhythms, CAD &amp; Heart Failure"},
     {key:"clot", label:"Clotting &amp; Blood: PE, Stroke &amp; Hematology"}],
@@ -8414,7 +8407,7 @@ const MODULE = {
   searchHint: "HOPP, heparin, MAP",
   dailyExclude: ["m3-abgquiz"],
   badgeUnits: [[PERF_FOUND,["ex"]],[RHYTHMS,["ex"]],[CAD_UNIT,["ex"]],[HF_UNIT,["ex"]],[CLOT_UNIT,["ex"]],[BLOOD_UNIT,["ex"]],
-    [M4_MEDS,["ex"]],[M4_QUICKREF,["ex"]],[M4_CHARTS,["ex"]],[REVIEW_113,["rev"]],[WORKSHEETS,["prac"]],[PRACTICE_EXAMS,["prac"]],[GAMES,["prac"]],[SKY_NOTES,["sky"]]],
+    [M4_MEDS,["ex"]],[M4_QUICKREF,["ex"]],[M4_CHARTS,["ex"]],[REVIEW_113,["rev"]],[WORKSHEETS,["prac"]],[GAMES,["prac"]],[SKY_NOTES,["sky"]]],
   badges: {
     "m4math-co-sv":["ex"], "m4math-hr-ef":["ex"], "m4math-map-cpp":["ex"], "m4math-drips":["ex"],
     "mathdose":["ex"], "mathiv":["ex"], "mathcardiac":["ex"], "m4math-ci":["p211"],

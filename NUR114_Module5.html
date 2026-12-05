@@ -3099,14 +3099,8 @@ Object.assign(QUIZ, {
 ]
 });
 
-// ===================== PRACTICE EXAMS (placeholder) =====================
-const PRACTICE_EXAMS = { title:"Practice Exams", sub:"Comprehensive practice exams for the Medical Emergencies test.", lessons:[
-{ id:"m5px-soon", title:"Coming Soon", kicker:"Comprehensive practice exams",
-  blocks:[
-   {p:"<strong>60-question comprehensive practice exams</strong> for Medical Emergencies will be added here."},
-   {hook:"Until then, use the 5-question quiz at the end of each lesson."}
-  ]}
-]};
+// ===================== PRACTICE QUIZZES =====================
+const PRACTICE_EXAMS = { title:"Practice Quizzes", sub:"The 25-question ABG quiz carried over from Module 3.", lessons:[]};
 
 // ===================== MOVE: ABG Quiz lives in Practice Exams (lesson + 25 questions unchanged) =====================
 (function(){
@@ -3981,6 +3975,60 @@ groupRules("apply", "triage", [
 groupRules("apply", "code", [
  "Shockable rhythms (VF, pulseless VT) need electricity first — the shock resets the chaos. The moment asystole turns into VF, shock immediately.",
  "Non-shockable rhythms (asystole, PEA) have nothing to reset — epinephrine ASAP and CPR, and search for the H's and T's."]);
+})();
+
+// ===================== PARKLAND FORMULA + DANTROLENE (added Dec 4 from the case study posters) =====================
+// Meds: dantrolene card at the end of the Meds unit
+M5_MEDS.lessons.push(
+{ id:"m5-meds-dantrolene", title:"Dantrolene (Dantrium)", kicker:"Malignant hyperthermia",
+  blocks:[
+   {table:{head:["Category","Detail"],rows:[
+    ["Indications / dosage","<strong>Malignant hyperthermia</strong> — a genetic reaction to anesthesia, usually in the OR; given IV per protocol with <strong>immediate cooling</strong>"],
+    ["Mechanism of action","Skeletal muscle relaxant — stops the runaway muscle contraction that generates the heat"],
+    ["Adverse reactions","Muscle weakness, drowsiness, dizziness; phlebitis at the IV site"],
+    ["Contraindications","None in a malignant hyperthermia emergency — it's lifesaving"],
+    ["Nursing interventions","Give with <strong>rapid cooling</strong>; continuous core temperature, cardiac monitoring, ABGs, potassium, CK, and urine output (rhabdo); watch the IV site"],
+    ["Patient education","The condition is inherited — tell family members and future anesthesia providers"]
+   ]}},
+   {hook:"In malignant hyperthermia the <strong>temperature rise is a LATE sign</strong> — early changes are cardiovascular, respiratory, and muscular. Key drug: <strong>dantrolene</strong>."}
+  ],
+  check:{stem:"In the OR, a client develops muscle rigidity, tachycardia, and a rising temperature after anesthesia. Which medication does the nurse anticipate?", options:["Dantrolene","Acetaminophen","Chlorpromazine","Naloxone"], answer:0, why:"This is malignant hyperthermia; dantrolene plus immediate cooling is the treatment. Antipyretics don't work."}
+});
+Object.assign(QUIZ, {
+"m5-meds-dantrolene":[
+ {stem:"Dantrolene is given for which condition?", options:["Malignant hyperthermia","Heat exhaustion","Central (neuro) fever","Opioid overdose"], answer:0, why:"Dantrolene is the key drug for malignant hyperthermia, a genetic reaction to anesthesia."},
+ {stem:"In malignant hyperthermia, when does the temperature rise?", options:["It is a late sign","It is the first sign","It never rises","Only after dantrolene"], answer:0, why:"Early signs are cardiovascular, respiratory, and muscular changes; the temperature rise comes late."},
+ {type:"sata", stem:"Which actions go with dantrolene for malignant hyperthermia? Select all that apply.", options:["Immediate cooling","Continuous core temperature monitoring","Cardiac monitoring","Monitor potassium and urine output","Give acetaminophen to lower the fever"], answers:[0,1,2,3], why:"Cool and monitor temperature, rhythm, potassium, and kidneys (rhabdo). Antipyretics don't treat this kind of hyperthermia."},
+ {stem:"How does dantrolene work?", options:["It relaxes skeletal muscle to stop heat production","It resets the hypothalamus","It blocks histamine","It reverses opioids"], answer:0, why:"Dantrolene is a skeletal muscle relaxant — it stops the muscle contraction that is generating the heat."},
+ {type:"matrix", stem:"Match each drug with its heat-related use.", rows:["Dantrolene","Chlorpromazine","Cool IV fluids"], cols:["Malignant hyperthermia","Shivering during heat-stroke cooling","Heat stroke volume and cooling"], correct:[0,1,2], noShuffle:true, why:"Dantrolene for malignant hyperthermia; chlorpromazine (or a benzo) stops shivering during cooling; cool fluids treat volume loss and help cool in heat stroke."}
+]
+});
+
+(function(){
+  // Med Match: dantrolene card in the environmental set
+  const env = CARD_GAMES.meds.sets.find(s => s.key === "env");
+  env.rows.push(["Skeletal muscle relaxant","Dantrolene","Malignant hyperthermia (reaction to anesthesia)","Temp rise is a LATE sign","Give with immediate cooling"]);
+  if(Array.isArray(env.why)) env.why.push("Malignant hyperthermia is a genetic reaction to anesthesia: the muscles contract nonstop and make heat. Dantrolene relaxes skeletal muscle to stop it — given with immediate cooling. Early signs are cardiovascular, respiratory, and muscular; the temperature rises late.");
+
+  // Math Sprint: Parkland problems
+  QUIZ["game-mathsprint"].push(
+   {stem:"Parkland: 70 kg, 30% TBSA. 24-hour LR total = ?", options:["8,400 mL","4,200 mL","2,100 mL","6,300 mL"], answer:0, why:"4 mL × 70 kg × 30 = <strong>8,400 mL</strong>.", ref:"m5math-parkland"},
+   {stem:"Parkland: 80 kg, 25% TBSA. LR due in the first 8 hours = ?", options:["4,000 mL","8,000 mL","2,000 mL","500 mL"], answer:0, why:"4 × 80 × 25 = 8,000 mL; half in the first 8 h = <strong>4,000 mL</strong>.", ref:"m5math-parkland"},
+   {stem:"Parkland: 60 kg, 40% TBSA. mL/hr for the first 8 hours = ?", options:["600 mL/hr","1,200 mL/hr","300 mL/hr","4,800 mL/hr"], answer:0, why:"4 × 60 × 40 = 9,600 mL; half = 4,800 mL ÷ 8 h = <strong>600 mL/hr</strong>.", ref:"m5math-parkland"},
+   {stem:"Parkland: 50 kg, 20% TBSA. mL/hr for the next 16 hours = ?", options:["125 mL/hr","250 mL/hr","500 mL/hr","62.5 mL/hr"], answer:0, why:"4 × 50 × 20 = 4,000 mL; second half = 2,000 mL ÷ 16 h = <strong>125 mL/hr</strong>.", ref:"m5math-parkland"},
+   {stem:"Burned at 0900, arrives at 1100. First half of the Parkland volume must be in by = ?", options:["1700","1900","1100","2100"], answer:0, why:"The 8 hours start at the <strong>time of the burn</strong>: 0900 + 8 h = <strong>1700</strong>.", ref:"m5math-parkland"}
+  );
+
+  // Quick Reference + charts + lessons
+  const find = (unit, id) => unit.lessons.find(l => l.id === id);
+  const qr = find(M5_QUICKREF, "m5qr-burns");
+  qr.blocks[0].table.rows.splice(3, 0, ["Parkland formula","<strong>4 mL × kg × % TBSA</strong> of LR in 24 h — half in the first 8 h (from the time of the burn), half over the next 16 h"]);
+  const ch = find(M5_CHARTS, "m5ch-env");
+  const heat = ch.blocks.find(b => b.table && b.table.head.join("|").includes("Heat stroke"));
+  heat.table.rows.push(["Malignant hyperthermia","—","Reaction to anesthesia — temp rise is late; <strong>dantrolene</strong> + cooling"]);
+  const bt = find(BURN_UNIT, "burns-thermal");
+  const hi = bt.blocks.findIndex(b => b.hook);
+  bt.blocks.splice(hi < 0 ? bt.blocks.length : hi, 0, {p:"<strong>Parkland formula</strong> (class poster): 4 mL × kg × % TBSA = LR for the first 24 hours — half in the first 8 hours from the time of the burn, half over the next 16. Titrate to urine output. Practice it in Med Math."});
 })();
 
 // ===================== FLASHCARDS — auto-built from every lesson table =====================
