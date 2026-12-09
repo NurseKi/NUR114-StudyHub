@@ -54,7 +54,7 @@ function dailyFive(){
 }
 function buildBank(id){
   let base;
-  if(id === "game-daily") base = dailyFive();
+  if(id === "game-daily") base = (typeof window.NUR114_DAILY === "function") ? window.NUR114_DAILY() : dailyFive();
   else if(isExamId(id)) base = shuffleExam(QUIZ[id]);
   else if(isTimed(id)) base = shuffled(QUIZ[id]);
   else base = QUIZ[id].slice();
@@ -525,19 +525,21 @@ function result(){
   let h = '<p class="count">'+L[S.id].title+'</p><p class="big">'+fmtScore(S.score)+"/"+n+(exam?' <span style="font-size:.5em">('+pct+'%)</span>':'')+"</p>";
   if(timed) h += '<p>'+fmtScore(S.score)+' correct out of '+n+' answered in '+TIMED[S.id]+' seconds'+(S.bestStreak?' · best streak '+S.bestStreak:'')+'.</p>';
   if(isGame(S.id) && !timed && S.bestStreak) h += '<p>Best streak this round: '+S.bestStreak+'</p>';
-  const link = q => (q.ref && L[q.ref]) ? '<a class="reviewlink" href="#'+q.ref+'" target="_blank" rel="noopener">Review in: '+L[q.ref].title+" ↗</a>" : "";
+  const link = q => q.refHref ? '<a class="reviewlink" href="'+q.refHref+'" target="_blank" rel="noopener">Review in: '+q.refTitle+" ↗</a>" : (q.ref && L[q.ref]) ? '<a class="reviewlink" href="#'+q.ref+'" target="_blank" rel="noopener">Review in: '+L[q.ref].title+" ↗</a>" : "";
   if(exam){
-    const missed = bank.slice(0,n).filter((q,i)=>!(S.log[i] && S.log[i].pts>=1)).length;
-    h += '<div class="rev"><p><strong>Answer key &amp; rationales</strong> — '+missed+' question'+(missed===1?'':'s')+' missed or partially correct. Links open the lesson in a new tab.</p>';
-    bank.slice(0,n).forEach((q,i)=>{
-      const r = S.log[i] || {pts:0, resp:"(no answer)"};
-      const full = r.pts >= 1, partial = r.pts > 0 && r.pts < 1;
-      const mark = full ? '<span style="color:#1e8449;font-weight:700">✓ Correct</span>' : partial ? '<span style="color:#d68910;font-weight:700">◐ Partial ('+fmtScore(r.pts)+' pt)</span>' : '<span style="color:#c0392b;font-weight:700">✗ Incorrect</span>';
-      h += '<h5>'+(i+1)+'. '+q.stem+'</h5><p>'+mark+'</p>';
-      if(!full) h += '<p><em>Your answer:</em> '+r.resp+'</p>';
-      h += '<p><strong>'+correctTextOf(q)+'</strong></p><p>'+q.why+'</p>'+link(q);
-    });
+    const rows = bank.slice(0,n).map((q,i)=>({q, i, r: S.log[i] || {pts:0, resp:"(no answer)"}}));
+    const missedRows = rows.filter(x=>!(x.r.pts>=1));
+    const item = (x, showYours) => {
+      const full = x.r.pts >= 1, partial = x.r.pts > 0 && x.r.pts < 1;
+      const mark = full ? '<span style="color:#1e8449;font-weight:700">✓ Correct</span>' : partial ? '<span style="color:#d68910;font-weight:700">◐ Partial ('+fmtScore(x.r.pts)+' pt)</span>' : '<span style="color:#c0392b;font-weight:700">✗ Incorrect</span>';
+      let o = '<h5>'+(x.i+1)+'. '+x.q.stem+'</h5><p>'+mark+'</p>';
+      if(showYours && !full) o += '<p><em>Your answer:</em> '+x.r.resp+'</p>';
+      return o + '<p><strong>'+correctTextOf(x.q)+'</strong></p><p>'+x.q.why+'</p>'+link(x.q);
+    };
+    h += '<div class="rev"><p><strong>Missed or partially correct ('+missedRows.length+')</strong> — your answer, the correct answer, and the rationale. Links open the lesson in a new tab.</p>';
+    h += missedRows.length ? missedRows.map(x=>item(x,true)).join("") : "<p>None — every question correct.</p>";
     h += "</div>";
+    h += '<details class="rev"><summary><strong>Full answer list (all '+n+' questions, in order)</strong></summary>'+rows.map(x=>item(x,true)).join("")+"</details>";
   } else if(S.wrong.length){
     h += '<div class="rev"><p>Review these:</p>';
     S.wrong.forEach(i=>{ const q = bank[i];
@@ -599,6 +601,10 @@ function draw(){
     S.streak = got >= 1 ? (S.streak||0) + 1 : 0;
     S.bestStreak = Math.max(S.bestStreak||0, S.streak);
   }
+  if(S.view==="quiz" && S.submitted && typeof window.NUR114_onAnswer==="function" && S.hk!==S.runId+"|"+S.i){
+    S.hk = S.runId+"|"+S.i;
+    try { window.NUR114_onAnswer(S.id, curBank()[S.i], Math.round((S.score - (S.qStartScore||0))*100)/100); } catch(e){}
+  }
   if(S.view==="quiz" && S.submitted && isEndReview(S.id)){
     const q = curBank()[S.i];
     S.log = S.log || [];
@@ -622,7 +628,7 @@ app.addEventListener("click", e=>{
   if(q0){
     e.stopPropagation();
     const qid = q0.dataset.q;
-    nav("quiz",{id:qid, answered:undefined, i:0, score:0, wrong:[], shuffledBank:buildBank(qid), log:[], qStartScore:0, streak:0, streakDone:false, deadline: isTimed(qid) ? Date.now()+TIMED[qid]*1000 : 0});
+    nav("quiz",{id:qid, answered:undefined, i:0, score:0, wrong:[], shuffledBank:buildBank(qid), log:[], qStartScore:0, runId:Date.now(), streak:0, streakDone:false, deadline: isTimed(qid) ? Date.now()+TIMED[qid]*1000 : 0});
     if(isTimed(qid)) startTimer();
     return;
   }

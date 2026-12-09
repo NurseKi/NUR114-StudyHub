@@ -71,6 +71,16 @@ Game.prototype.start = function(onlyIds){
 Game.prototype.chips = function(){
   var G = this.G, self = this, list;
   if(G.mode === "rhythm") list = ["All","Sinus & atrial","Ventricular","Pacers & block","MI"].map(function(g){ return [g, g]; });
+  else if(G.sets.length > 1 && G.sets[0].grp){   // sets grouped by area: pick the area, then the set
+    var cur = G.sets[self.sub].grp, grps = [];
+    G.sets.forEach(function(s){ if(grps.indexOf(s.grp) < 0) grps.push(s.grp); });
+    var area = '<div class="cg-chips" role="group" aria-label="Choose an area">' + grps.map(function(g){
+      var first = G.sets.findIndex(function(s){ return s.grp === g; });
+      return '<button type="button" class="cg-chip cg-grp" data-sub="' + first + '" aria-pressed="' + (g === cur) + '" style="font-weight:700">' + g.replace(/&(?!amp;)/g, "&amp;") + '</button>'; }).join("") + '</div>';
+    list = G.sets.map(function(s, i){ return [i, s.title, s.grp]; }).filter(function(x){ return x[2] === cur; });
+    return area + '<div class="cg-chips" role="group" aria-label="Choose a set" style="margin-top:6px">' + list.map(function(x){
+      return '<button type="button" class="cg-chip" data-sub="' + x[0] + '" aria-pressed="' + (String(x[0]) === String(self.sub)) + '">' + x[1].replace(/&(?!amp;)/g, "&amp;") + '</button>'; }).join("") + '</div>';
+  }
   else if(G.sets.length > 1) list = G.sets.map(function(s, i){ return [i, s.title]; });
   else return "";
   return '<div class="cg-chips" role="group" aria-label="Choose a set">' + list.map(function(x){
