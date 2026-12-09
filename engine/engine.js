@@ -58,6 +58,7 @@ function buildBank(id){
   else if(isExamId(id)) base = shuffleExam(QUIZ[id]);
   else if(isTimed(id)) base = shuffled(QUIZ[id]);
   else base = QUIZ[id].slice();
+  if(typeof window.NUR114_BANK === "function"){ const b = window.NUR114_BANK(id); if(b && b.length) base = b; }   // page-supplied fresh bank (e.g., Final area quizzes)
   return base.map(shuffleOpts);
 }
 const LETTERS = ["A","B","C","D","E","F"];
@@ -405,13 +406,16 @@ function anyQHTML(q, label){
 
 const TOPIC_GROUPS = MODULE.topicGroups || [];
 
+function timedSub(id){ return TIMED[id] ? '<small class="timed-sub" style="display:block;font-size:.78em;font-weight:600;opacity:.75;margin-top:2px">⏱ Timed game — '+TIMED[id]+' seconds</small>' : ""; }
 function unitSectionHTML(u, ui){
   const color = UNIT_COLORS[ui] || "#333";
   let h = '<section class="unit"><h2><span class="unit-chip" style="background:'+color+'"></span>'+u.title+"</h2>"+(u.sub?"<p>"+u.sub+"</p>":"");
+  let grp0 = null;
   u.lessons.forEach(x=>{
+    if(x.group && x.group !== grp0){ grp0 = x.group; h += '<div class="lesson-group" style="font-size:.8em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:3px;margin:16px 2px 6px">'+x.group+'</div>'; }
     const hasQuiz = !!QUIZ[x.id];
     const b = S.best[x.id];
-    h += '<button class="row" data-l="'+x.id+'"><span class="t">'+x.title+"</span>"+
+    h += '<button class="row" data-l="'+x.id+'"><span class="t">'+x.title+timedSub(x.id)+"</span>"+
       (hasQuiz && b!==undefined ? '<span class="s">'+fmtScore(b)+"/"+QUIZ[x.id].length+"</span>" : "")+
       (hasQuiz ? '<span class="qz" data-q="'+x.id+'">Quiz</span>' : "")+
       "</button>";
@@ -427,10 +431,12 @@ function unitSectionCollapsibleHTML(u, ui){
   if(isOpen){
     h += '<div class="topic-body">';
     if(u.sub) h += "<p>"+u.sub+"</p>";
+    let grp0 = null;
     u.lessons.forEach(x=>{
+      if(x.group && x.group !== grp0){ grp0 = x.group; h += '<div class="lesson-group" style="font-size:.8em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:3px;margin:16px 2px 6px">'+x.group+'</div>'; }
       const hasQuiz = !!QUIZ[x.id];
       const b = S.best[x.id];
-      h += '<button class="row" data-l="'+x.id+'"><span class="t">'+x.title+"</span>"+
+      h += '<button class="row" data-l="'+x.id+'"><span class="t">'+x.title+timedSub(x.id)+"</span>"+
         (hasQuiz && b!==undefined ? '<span class="s">'+fmtScore(b)+"/"+QUIZ[x.id].length+"</span>" : "")+
         (hasQuiz ? '<span class="qz" data-q="'+x.id+'">Quiz</span>' : "")+
         "</button>";
@@ -472,7 +478,7 @@ function lesson(){
   const x = L[S.id];
   const ui = unitIndexOf(S.id);
   let h = '<div class="unit-banner" style="background:'+UNIT_COLORS[ui]+'">'+UNITS[ui].title+"</div>";
-  h += '<h3 class="title">'+x.title+"</h3>"+(x.kicker?'<p class="kick">'+x.kicker+"</p>":"");
+  h += '<h3 class="title">'+x.title+"</h3>"+(TIMED[x.id]?'<p class="kick" style="font-weight:700">⏱ Timed game — '+TIMED[x.id]+' seconds</p>':"")+(x.kicker?'<p class="kick">'+x.kicker+"</p>":"");
   x.blocks.forEach(b => h += blk(b));
   const decks = x.id==="game-flash" ? [FLASH,"flash",d=>d.cards.length+" cards"] : x.id==="game-match" ? [MATCH,"match",d=>d.left+" ↔ "+d.right+" · "+d.pairs.length+" pairs"] : x.id==="game-rescue" ? [RESCUE,"rescue",d=>d.intro||""] : null;
   if(decks){
@@ -536,6 +542,13 @@ function result(){
       if(showYours && !full) o += '<p><em>Your answer:</em> '+x.r.resp+'</p>';
       return o + '<p><strong>'+correctTextOf(x.q)+'</strong></p><p>'+x.q.why+'</p>'+link(x.q);
     };
+    const AR = window.NUR114_AREAS;   // optional score-by-area table (Final page practice finals)
+    if(AR && rows.some(x=>x.q.area)){
+      const tally = {}; rows.forEach(x=>{ const a = x.q.area; if(!a) return; const t = tally[a] || (tally[a] = {n:0, s:0}); t.n++; t.s += Math.max(0, x.r.pts||0); });
+      const keys = Object.keys(AR).filter(a=>tally[a]);
+      h += '<div class="rev"><p><strong>Score by area</strong></p><table><thead><tr><th>Area</th><th>Score</th><th></th></tr></thead><tbody>'+keys.map(a=>{ const t = tally[a], pc = Math.round(t.s/t.n*100);
+        return '<tr><td>'+AR[a].name+'</td><td'+(pc<75?' style="color:#c0392b;font-weight:700"':'')+'>'+fmtScore(t.s)+'/'+t.n+' ('+pc+'%)</td><td>'+(AR[a].quiz&&QUIZ[AR[a].quiz]?'<button data-q="'+AR[a].quiz+'">Practice this area</button>':'')+'</td></tr>'; }).join("")+'</tbody></table><p style="font-size:.9em">Below 75% is shown in red.</p></div>';
+    }
     h += '<div class="rev"><p><strong>Missed or partially correct ('+missedRows.length+')</strong> — your answer, the correct answer, and the rationale. Links open the lesson in a new tab.</p>';
     h += missedRows.length ? missedRows.map(x=>item(x,true)).join("") : "<p>None — every question correct.</p>";
     h += "</div>";
@@ -553,7 +566,7 @@ function result(){
 
 function flashView(){
   const d = FLASH[S.deck], card = S.fq[0];
-  let h = '<div class="unit-banner" style="background:'+UNIT_COLORS[unitIndexOf("game-flash")]+'">Games · Flashcards</div><h3 class="title">'+d.title+'</h3>';
+  let h = '<div class="unit-banner" style="background:'+UNIT_COLORS[unitIndexOf("game-flash")]+'">'+bannerFor("game-flash","Flashcards")+'</div><h3 class="title">'+d.title+'</h3>';
   if(!card){
     h += '<p class="big">Deck complete</p><p>'+d.cards.length+' cards · '+S.fAgain+' review'+(S.fAgain===1?'':'s')+' needed along the way.</p>';
     return h+'<div class="acts"><button data-flash="'+S.deck+'">Shuffle and restart</button><button data-l="game-flash">All decks</button><button data-home="1">All topics</button></div>';
@@ -569,7 +582,7 @@ function matchRound(key){
 }
 function matchView(){
   const d = MATCH[S.deck], m = S.m;
-  let h = '<div class="unit-banner" style="background:'+UNIT_COLORS[unitIndexOf("game-match")]+'">Games · Matching Board</div><h3 class="title">'+d.title+'</h3>';
+  let h = '<div class="unit-banner" style="background:'+UNIT_COLORS[unitIndexOf("game-match")]+'">'+bannerFor("game-match","Matching Board")+'</div><h3 class="title">'+d.title+'</h3>';
   h += '<div class="gm-bar"><span>Matched '+m.done.length+' of '+m.pairs.length+'</span><span>Misses '+m.misses+'</span><span>Round '+S.mRound+'</span></div>';
   if(m.done.length === m.pairs.length){
     h += '<p class="big">Board cleared</p><p>'+(m.misses===0?'Perfect — no misses.':m.misses+' miss'+(m.misses===1?'':'es')+'.')+'</p>';
@@ -580,9 +593,10 @@ function matchView(){
   h += '<p class="count">Tap an item on the left, then its match on the right.</p><div class="match-grid"><div class="match-col"><h6>'+d.left+'</h6>'+m.left.map(i=>card("L",i)).join("")+'</div><div class="match-col"><h6>'+d.right+'</h6>'+m.right.map(i=>card("R",i)).join("")+'</div></div>';
   return h+'<div class="acts"><button data-mnext="1">New board</button><button data-l="game-match">All boards</button></div>';
 }
+function bannerFor(id,label){ const u = MODULE.units[unitIndexOf(id)]; const t = u ? String(u.title) : "Games"; return t===label ? label : t+" · "+label; }
 function rescueView(){
   const sc = RESCUE[S.deck], node = sc.nodes[S.node];
-  let h = '<div class="unit-banner" style="background:'+UNIT_COLORS[unitIndexOf("game-rescue")]+'">Games · Rescue the Patient</div><h3 class="title">'+sc.title+'</h3>';
+  let h = '<div class="unit-banner" style="background:'+UNIT_COLORS[unitIndexOf("game-rescue")]+'">'+bannerFor("game-rescue","Rescue the Patient")+'</div><h3 class="title">'+sc.title+'</h3>';
   if(S.rfb) h += '<div class="rs-fb '+(S.rfb.good===true?'good':S.rfb.good===false?'bad':'')+'"><strong>'+(S.rfb.good===true?'Good call. ':S.rfb.good===false?'Not the best choice. ':'')+'</strong>'+S.rfb.fb+'</div>';
   h += '<div class="rs-box">'+node.text+'</div>';
   if(node.end){
