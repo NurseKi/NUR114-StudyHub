@@ -22,15 +22,26 @@ function rhythmDeck(items, grp){
       { label: "Treatment", cls: "c-red", options: far("tx"), answer: it.tx } ] };
   });
 }
-function matchDeck(set){
+/* Column "kind" so wrong answers can come from other sets in the same area (Exemplar Match, G.poolArea) */
+var KIND = [[/treat|nursing|priority action|care|management/i, "tx"], [/hallmark|finding|sign|cue|symptom|appearance|ecg/i, "ss"], [/cause|mechanism|problem|happen|what it is|how it works|patho/i, "why"]];
+function colKind(label){ for(var i = 0; i < KIND.length; i++) if(KIND[i][0].test(label)) return KIND[i][1]; return "x:" + String(label).toLowerCase(); }
+function areaPool(set, others, c){
+  var k = colKind(set.cats[c]), out = [];
+  (others || []).forEach(function(o){ if(o === set || o.type === "sort" || !o.cats) return;
+    for(var oc = 1; oc < o.cats.length; oc++) if(colKind(o.cats[oc]) === k) o.rows.forEach(function(r){ if(r[oc] != null) out.push(r[oc]); }); });
+  return out;
+}
+function matchDeck(set, others){
   var rows = set.rows;
   return shuffle(rows.map(function(r, ri){ return ri; })).map(function(ri){
     var r = rows[ri], cols = [];
     for(var c = 1; c < set.cats.length; c++){
       if(r[c] == null) continue;
       var seen = [plain(r[c])], opts = [r[c]];
-      shuffle(rows.filter(function(x, xi){ return xi !== ri && x[c] != null; })).forEach(function(x){
-        if(opts.length < 3 && seen.indexOf(plain(x[c])) < 0){ seen.push(plain(x[c])); opts.push(x[c]); } });
+      var cand = rows.filter(function(x, xi){ return xi !== ri && x[c] != null; }).map(function(x){ return x[c]; });
+      if(others) cand = cand.concat(areaPool(set, others, c));   // whole-area pool: no process of elimination
+      shuffle(cand).forEach(function(v){
+        if(opts.length < 3 && seen.indexOf(plain(v)) < 0){ seen.push(plain(v)); opts.push(v); } });
       var label = set.cats[c];
       if(c === 3 && r[4] === null && /alert/i.test(label)) label = "Alert";
       cols.push({ label: label, cls: COLS[(c - 1) % COLS.length], options: shuffle(opts), answer: r[c] });
@@ -59,7 +70,7 @@ function Game(el){
 Game.prototype.deckFor = function(onlyIds){
   var G = this.G, d;
   if(G.mode === "rhythm") d = rhythmDeck(G.items, this.sub);
-  else { var set = G.sets[this.sub]; d = set.type === "sort" ? sortDeck(set) : matchDeck(set); }
+  else { var set = G.sets[this.sub]; d = set.type === "sort" ? sortDeck(set) : matchDeck(set, G.poolArea ? G.sets.filter(function(o){ return o.grp === set.grp; }) : null); }
   if(onlyIds) d = d.filter(function(q){ return onlyIds.indexOf(q.id) >= 0; });
   return d;
 };
@@ -139,7 +150,7 @@ Game.prototype.pick = function(ci, oi){
 };
 Game.prototype.next = function(){
   this.ans = {};
-  if(this.i < this.deck.length - 1) this.i++; else this.done = true;
+  if(this.i < this.deck.length - 1) this.i++; else { this.done = true; if(window.NUR114_PLAYED && this.total) window.NUR114_PLAYED.mark(Math.round(100 * this.score / this.total)); }
   this.render();
   var top = this.el.getBoundingClientRect().top + window.pageYOffset - 80; if(top < window.pageYOffset) window.scrollTo(0, top);
 };

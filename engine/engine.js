@@ -43,6 +43,12 @@ function shuffleOpts(q){
   return Object.assign({}, q, {options:opts, answer:idx.indexOf(q.answer)});
 }
 const TIMED = MODULE.timed || {};
+/* "Played" registry for game rows: {id:{at, best?}} — card games record their best %, other games are marked when played */
+const PLAYKEY = "nur114-m" + MODULE.num + ":played";
+let PLAYED = {}; try{ PLAYED = JSON.parse(localStorage.getItem(PLAYKEY)) || {}; }catch(e){ PLAYED = {}; }
+function isGameRow(id){ return !!id && id !== "game-misses" && (id.startsWith("game-") || id.startsWith("drill-") || id.startsWith("cards-") || id.startsWith("px-")); }
+function markPlayed(id, pct){ if(!isGameRow(id)) return; const p = PLAYED[id] || {}; p.at = Date.now(); if(typeof pct === "number" && (p.best === undefined || pct > p.best)) p.best = pct; PLAYED[id] = p; try{ localStorage.setItem(PLAYKEY, JSON.stringify(PLAYED)); }catch(e){} }
+window.NUR114_PLAYED = { mark: function(pct){ if(S && S.id) markPlayed(S.id, pct); } };
 function isTimed(id){ return !!TIMED[id]; }
 function isEndReview(id){ return isExamId(id) || isTimed(id); }
 function isGame(id){ return !!id && (id.startsWith("game-") || id.startsWith("drill-")); }
@@ -406,7 +412,14 @@ function anyQHTML(q, label){
 
 const TOPIC_GROUPS = MODULE.topicGroups || [];
 
-function timedSub(id){ return TIMED[id] ? '<small class="timed-sub" style="display:block;font-size:.78em;font-weight:600;opacity:.75;margin-top:2px">⏱ Timed game — '+TIMED[id]+' seconds</small>' : ""; }
+function timedSub(id){
+  let t = TIMED[id] ? '<small class="timed-sub" style="display:block;font-size:.78em;font-weight:600;opacity:.75;margin-top:2px">⏱ Timed game — '+TIMED[id]+' seconds</small>' : "";
+  if(isGameRow(id) && !(QUIZ[id] && S.best[id] !== undefined)){
+    const p = PLAYED[id];
+    t += '<small class="play-sub" style="display:block;font-size:.78em;font-weight:600;margin-top:2px;color:'+(p?'var(--ok)':'var(--dim)')+'">'+(p ? (p.best !== undefined ? "✓ Best "+p.best+"%" : "✓ Played") : "Not tried yet")+'</small>';
+  }
+  return t;
+}
 function unitSectionHTML(u, ui){
   const color = UNIT_COLORS[ui] || "#333";
   let h = '<section class="unit"><h2><span class="unit-chip" style="background:'+color+'"></span>'+u.title+"</h2>"+(u.sub?"<p>"+u.sub+"</p>":"");
@@ -553,13 +566,21 @@ function result(){
     h += missedRows.length ? missedRows.map(x=>item(x,true)).join("") : "<p>None — every question correct.</p>";
     h += "</div>";
     h += '<details class="rev"><summary><strong>Full answer list (all '+n+' questions, in order)</strong></summary>'+rows.map(x=>item(x,true)).join("")+"</details>";
-  } else if(S.wrong.length){
+  } else {
+   const AR2 = window.NUR114_AREAS, done = bank.slice(0, Math.max(S.answered||0, S.i+1));
+   if(AR2 && done.some(q=>q.area)){   // score by area for area-tagged games (Expected or Report?)
+     const t2 = {}; done.forEach((q,i)=>{ if(!q.area) return; const t = t2[q.area] || (t2[q.area] = {n:0, s:0}); t.n++; if(S.wrong.indexOf(i) < 0) t.s++; });
+     h += '<div class="rev"><p><strong>Score by area</strong></p><table><thead><tr><th>Area</th><th>Score</th><th></th></tr></thead><tbody>'+Object.keys(AR2).filter(a=>t2[a]).map(a=>{ const t = t2[a], pc = Math.round(t.s/t.n*100);
+       return '<tr><td>'+AR2[a].name+'</td><td'+(pc<75?' style="color:#c0392b;font-weight:700"':'')+'>'+t.s+'/'+t.n+' ('+pc+'%)</td><td>'+(AR2[a].quiz&&QUIZ[AR2[a].quiz]?'<button data-q="'+AR2[a].quiz+'">Practice this area</button>':'')+'</td></tr>'; }).join("")+'</tbody></table></div>';
+   }
+  if(S.wrong.length){
     h += '<div class="rev"><p>Review these:</p>';
     S.wrong.forEach(i=>{ const q = bank[i];
       h += "<h5>"+q.stem+"</h5><p><strong>"+correctTextOf(q)+"</strong></p><p>"+q.why+"</p>"+link(q);
     });
     h += "</div>";
   } else h += "<p>All correct.</p>";
+  }
   h += '<div class="acts"><button data-q="'+S.id+'">Retake</button><button data-l="'+S.id+'">'+(isExamId(S.id)?"Back to exam overview":isGame(S.id)?"Back to the game page":"Reread the lesson")+'</button><button data-home="1">All topics</button></div>';
   return h;
 }
@@ -638,6 +659,7 @@ app.addEventListener("change", e=>{
 });
 
 app.addEventListener("click", e=>{
+  if(S.view === "lesson" && isGameRow(S.id)){ const bt = e.target.closest("button"); if(bt && !bt.closest("[data-l],[data-home],.cg-chips,.cg-sets") && !bt.matches("[data-l],[data-home]")) markPlayed(S.id); }
   const q0 = e.target.closest("[data-q]");
   if(q0){
     e.stopPropagation();
