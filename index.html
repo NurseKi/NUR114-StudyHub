@@ -86,7 +86,7 @@ const MODULES = [
   { name:"Module 5 — Medical Emergencies", color:"#117864", status:"ready",
     desc:"Emergency Basics (ABCs, primary/secondary survey, intubation &amp; ETCO₂), Increased Intracranial Pressure, Hydrocephaly, Burns, Poisonings &amp; Overdoses, Shock, Submersion Injuries, Environmental Emergencies, Anaphylaxis, Emergency Preparedness, Crisis Intervention &amp; SANE, Medications, Med Math (with ABGs and ROME), Quick Reference, Master Charts, Worksheets (the 4 code pathways, Adult Cardiac Arrest, lung class activity, Luke Kwon case, class case study posters), Sky's Notes, a 25-question ABG quiz, and a Games unit (Run the Code, Name That Stage, Math Sprint, Med Match, flashcards, and more).",
     href:"NUR114_Module5.html" },
-  { name:"Comprehensive Final Exam", color:"#273746", status:"ready", desc:"Final exam overview, an alphabetized index of every exemplar and medication from Modules 1–5 (each linked to its lesson), and a glossary of key terms.", href:"NUR114_Final.html" },
+  { name:"Comprehensive Final Exam", color:"#273746", status:"ready", desc:"Final Exam Overview and question breakdown, Practice Finals 1 &amp; 2 with score by area, Area Quizzes, Daily Mixed Review, Med Math, Quick Reference (The Final 50 + high-yield numbers by topic), Master Charts &amp; Acronyms, ECG &amp; Rhythm Strips, Games (Best 8 for the Final, comprehensive, timed, and by module), Format Drills, Flashcards, Class Activities &amp; Worksheets, A–Z Index &amp; Glossary, and Sky&#39;s Notes.", href:"NUR114_Final.html" },
 ];
 
 const container = document.getElementById("modules");
@@ -136,7 +136,7 @@ if (window.ResizeObserver) {
     navigator.serviceWorker.register("sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){
       var tries=0;
       (function check(){
-        caches.open("nur114-hub-v47").then(function(c){ return c.keys(); }).then(function(keys){
+        caches.open("nur114-hub-v52").then(function(c){ return c.keys(); }).then(function(keys){
           var n=keys.filter(function(k){ return /NUR114_Module\d\.html$/.test(k.url); }).length;
           var eng=keys.some(function(k){ return /engine\/engine\.js/.test(k.url); });
           if(n && eng){ say("✓ Saved for offline use ("+n+" module"+(n===1?"":"s")+")."); }
