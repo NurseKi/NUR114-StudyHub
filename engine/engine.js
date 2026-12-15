@@ -235,7 +235,7 @@ function clozeHTML(q){
     if(sub) cls += selVal===b.correct ? " right" : " wrong";
     text = text.replace("{"+i+"}", '<select class="'+cls+'" data-cloze-blank="'+i+'"'+(sub?" disabled":"")+'>'+opts+"</select>");
   });
-  let h = '<div class="q"><div class="sata-note">Drop-Down (Cloze) — choose the correct word for each blank</div><p class="cloze-text">'+text+"</p>";
+  let h = '<div class="q"><div class="sata-note">Drop-Down (Cloze) — choose the correct word for each blank</div>'+(q.stem?'<p class="stem">'+q.stem+"</p>":"")+'<p class="cloze-text">'+text+"</p>";
   const allAnswered = q.blanks.every((_,i)=>S.clozeSel[i]!==undefined);
   if(!sub){
     h += '<div class="acts"><button data-submit-cloze="1"'+(!allAnswered?" disabled":"")+'>Submit answer</button></div>';
