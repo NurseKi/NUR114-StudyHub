@@ -437,3 +437,10 @@ html:is([data-fz]) #app .matrix-table :is(th,td){overflow-wrap:normal;-webkit-hy
 a.medlink{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1.5px}
 tr.medhit>td{background:#FFF3C4 !important}
 [data-theme="dark"] tr.medhit>td{background:#4A3F12 !important}
+
+/* collapsible groups inside a unit (Med Math) */
+.seg{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:0 12px;background:#fff}
+.seg-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;text-align:left;font:inherit;font-weight:700;color:var(--ink);background:none;border:0;cursor:pointer}
+.seg-btn span{flex:1}.seg-btn small{font-weight:600;font-size:.78em;color:var(--dim)}.seg-btn b{font-size:18px;width:18px;text-align:center}
+.seg.open .seg-btn{border-bottom:1px solid var(--line)}.seg .row:last-child{border-bottom:0}
+html[data-theme=dark] .seg{background:transparent}html[data-theme=dark] .seg-btn{background:none}

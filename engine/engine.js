@@ -16,7 +16,7 @@ UNITS.forEach(u => u.lessons.forEach(x => { L[x.id] = x; ORDER.push(x.id); }));
 const S = { view:"home", id:null, i:0, pick:null, multi:[], submitted:false, textAnswer:"", fitbCorrect:false, activeTab:0,
   clickPoint:null, hotspotCorrect:false, ddSel:null, ddPlace:{}, orderArr:null, matrixSel:{}, bowtie:{condition:null, actions:[], params:[]}, lastPoints:0,
   shuffledBank:null, clozeSel:{}, gtpalVals:["","","","",""],
-  score:0, wrong:[], best:{}, openGroups:{}, openUnits:{} };
+  score:0, wrong:[], best:{}, openGroups:{}, openUnits:{}, openSegs:{} };
 const app = document.getElementById("app");
 const back = document.getElementById("back");
 back.onclick = () => nav("home");
@@ -439,6 +439,19 @@ function unitSectionHTML(u, ui){
   return h;
 }
 
+// A unit with segments:[{title, ids}] shows its lessons in groups that open and close on their own, with its own Expand all / Collapse all.
+function segmentsHTML(u, ui){
+  const key = i => ui+":"+i, n = u.segments.filter((s,i)=>S.openSegs[key(i)]).length;
+  let h = '<div class="xc-bar"><button type="button" class="xc-btn" data-segall="'+ui+':1"'+(n===u.segments.length?" disabled":"")+'>Expand all</button><button type="button" class="xc-btn" data-segall="'+ui+':0"'+(n?"":" disabled")+'>Collapse all</button></div>';
+  u.segments.forEach((s,i)=>{
+    const open = !!S.openSegs[key(i)];
+    h += '<div class="seg'+(open?" open":"")+'"><button type="button" class="seg-btn" aria-expanded="'+open+'" data-segtoggle="'+key(i)+'"><span>'+s.title+'</span><small>'+s.ids.length+(s.ids.length===1?" lesson":" lessons")+'</small><b aria-hidden="true">'+(open?"\u2212":"+")+'</b></button>';
+    if(open) h += s.ids.map(id=>{ const x=L[id], q=QUIZ[id], b=S.best[id]; return '<button class="row" data-l="'+id+'"><span class="t">'+x.title+timedSub(id)+"</span>"+(q && b!==undefined ? '<span class="s">'+fmtScore(b)+"/"+q.length+"</span>" : "")+(q ? '<span class="qz" data-q="'+id+'">Quiz</span>' : "")+"</button>"; }).join("");
+    h += "</div>";
+  });
+  return h;
+}
+
 function unitSectionCollapsibleHTML(u, ui){
   const isOpen = !!S.openUnits[ui];
   const color = UNIT_COLORS[ui] || "#333";
@@ -446,6 +459,7 @@ function unitSectionCollapsibleHTML(u, ui){
   if(isOpen){
     h += '<div class="topic-body">';
     if(u.sub) h += "<p>"+u.sub+"</p>";
+    if(u.segments) return h + segmentsHTML(u, ui) + "</div></section>";
     let grp0 = null;
     u.lessons.forEach(x=>{
       if(x.group && x.group !== grp0){ grp0 = x.group; h += '<div class="lesson-group" style="font-size:.8em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:3px;margin:16px 2px 6px">'+x.group+'</div>'; }
@@ -686,7 +700,9 @@ app.addEventListener("click", e=>{
   const fc = e.target.closest(".flashcard");
   if(fc && S.view==="flash"){ S.flip = !S.flip; return draw(); }
   const t = e.target.closest("button");
-  if(t && (t.dataset.expandall || t.dataset.collapseall)){ const on = !!t.dataset.expandall; UNITS.forEach((u,ui)=>{ if(u.group) S.openGroups[u.group] = on; else S.openUnits[ui] = on; }); return draw(); }
+  if(t && (t.dataset.expandall || t.dataset.collapseall)){ const on = !!t.dataset.expandall; UNITS.forEach((u,ui)=>{ if(u.group) S.openGroups[u.group] = on; else S.openUnits[ui] = on; if(u.segments) u.segments.forEach((s,i)=>{ S.openSegs[ui+":"+i] = on; }); }); return draw(); }
+  if(t && t.dataset.segtoggle){ S.openSegs[t.dataset.segtoggle] = !S.openSegs[t.dataset.segtoggle]; return draw(); }
+  if(t && t.dataset.segall){ const p = t.dataset.segall.split(":"); UNITS[+p[0]].segments.forEach((s,i)=>{ S.openSegs[p[0]+":"+i] = p[1]==="1"; }); return draw(); }
   if(t && t.dataset.grouptoggle){ S.openGroups[t.dataset.grouptoggle] = !S.openGroups[t.dataset.grouptoggle]; return draw(); }
   if(t && t.dataset.unittoggle){ S.openUnits[t.dataset.unittoggle] = !S.openUnits[t.dataset.unittoggle]; return draw(); }
   if(!t){
