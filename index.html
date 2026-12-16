@@ -51,6 +51,8 @@
   .hs-u{font-size:12.5px;color:var(--dim)}
   .hs-snip{font-size:13.5px;color:#3a4d4f;margin-top:4px;line-height:1.45}
   .hs-snip mark{background:#FFF0B3;color:inherit;padding:0 1px;border-radius:2px}
+  .hs-ex{border-left:5px solid #6C3483} .hs-ex:hover{border-color:var(--line);border-left-color:#6C3483}
+  .hs-exl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:7px 0;border-top:1px solid var(--line);margin-top:4px;color:#6C3483;font-size:14.5px;text-decoration:none} .hs-exl span{text-decoration:underline;text-underline-offset:2px} .hs-exl small{font-size:11.5px;font-weight:700;color:var(--dim)}
   .course{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;text-decoration:none;color:var(--text);cursor:pointer;list-style:none}
   .course::-webkit-details-marker{display:none}
   .course:hover{border-color:var(--ink)}
@@ -67,12 +69,12 @@
 </div></header>
 
 <div class="wrap">
-  <div class="hs-box"><span class="hs-ic" aria-hidden="true"><svg class="mg" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><input id="hsIn" class="hs-in" type="text" enterkeyhint="search" placeholder="Search every module (e.g., lithium, GCS, RhoGAM)" autocomplete="off" aria-label="Search every module"><button id="hsX" class="hs-x" type="button" aria-label="Clear search" hidden>×</button></div>
+  <div class="hs-box"><span class="hs-ic" aria-hidden="true"><svg class="mg" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><input id="hsIn" class="hs-in" type="text" enterkeyhint="search" placeholder="Search every module (e.g., lithium, GCS, chest tube)" autocomplete="off" aria-label="Search every module"><button id="hsX" class="hs-x" type="button" aria-label="Clear search" hidden>×</button></div>
   <div id="hsMeta" class="hs-meta" hidden></div>
   <div id="hsRes" class="hs-res"></div>
-  <p class="lede"><strong>How this works:</strong> tap a course to open it. Each module is its own study app with lessons, quizzes, and games. Search finds a topic in any NUR 114 module.</p>
+  <p class="lede"><strong>How this works:</strong> tap a course to open it. Each module is its own study app with lessons, quizzes, and games. Search finds a topic in any module.</p>
 
-  <a class="course" href="nur211/index.html"><span class="cbar" style="background:#6C3483"></span><span class="ct"><strong>NUR 211</strong><small>Advanced Nursing Concepts</small></span><span class="status pending">Spring 2027</span><span class="arrow">▶</span></a>
+  <a class="course" href="nur211/index.html"><span class="cbar" style="background:#6C3483"></span><span class="ct"><strong>NUR 211</strong><small>Advanced Nursing Concepts</small></span><span class="status ready">Ready</span><span class="arrow">▶</span></a>
 
   <details class="course-d" id="c114"><summary class="course"><span class="cbar" style="background:#0F5B52"></span><span class="ct"><strong>NUR 114</strong><small>Modules 1–5 and the Comprehensive Final</small></span><span class="status ready">Ready</span><span class="arrow">▶</span></summary>
   <div id="modules"></div></details>
@@ -146,15 +148,18 @@ if (window.ResizeObserver) {
   function say(t){ if(el) el.textContent=t; }
   if(!("serviceWorker" in navigator)){ say("Offline saving isn't available in this browser — open the hub in Safari to save it for offline use."); return; }
   window.addEventListener("load",function(){
+    navigator.serviceWorker.register("nur211/sw.js").catch(function(){});   // saves NUR 211 too
     navigator.serviceWorker.register("sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){
       var tries=0;
       (function check(){
-        caches.open("nur114-hub-v58").then(function(c){ return c.keys(); }).then(function(keys){
+        caches.open("nur114-hub-v60").then(function(c){ return c.keys(); }).then(function(keys){
           var n=keys.filter(function(k){ return /NUR114_Module\d\.html$/.test(k.url); }).length;
           var eng=keys.some(function(k){ return /engine\/engine\.js/.test(k.url); });
-          if(n === 5 && eng){ say("✓ Saved for offline use ("+n+" module"+(n===1?"":"s")+")."); }
+          return caches.match("nur211/NUR211_Module1.html").then(function(m211){
+          if(n === 5 && eng && m211){ say("✓ Saved for offline use."); }
           else if(++tries<10){ say("Saving for offline use…"); setTimeout(check,1000); }
           else say("Couldn't save for offline use yet — reload this page while online.");
+          });
         });
       })();
     }).catch(function(){ say("Couldn't turn on offline saving — reload this page while online."); });
@@ -167,7 +172,7 @@ if (window.ResizeObserver) {
 (function(){
   var inp=document.getElementById("hsIn"), res=document.getElementById("hsRes"), meta=document.getElementById("hsMeta"), clr=document.getElementById("hsX");
   var IDX=null, loading=null, timer=null;
-  var COL={"1":"#2e86c1","2":"#c0392b","3":"#d68910","4":"#8e44ad","5":"#117864","F":"#273746"};
+  var COL={"1":"#2e86c1","2":"#c0392b","3":"#d68910","4":"#8e44ad","5":"#117864","F":"#273746","211-1":"#6C3483"};
   function load(){ if(IDX) return Promise.resolve(IDX); if(!loading) loading=fetch("search_index.json").then(function(r){return r.json();}).then(function(d){ d.forEach(function(e){ e.lt=e.t.toLowerCase(); e.lx=e.x.toLowerCase(); }); IDX=d; return d; }); return loading; }
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function snippet(e,terms){
@@ -176,20 +181,24 @@ if (window.ResizeObserver) {
     var out=esc(s); terms.forEach(function(t){ if(t.length<2) return; out=out.replace(new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>"); });
     return (i>70?"… ":"")+out+" …";
   }
+  // NUR 211 exemplars: every typed word must start a word in the exemplar's name or its other names
+  function exHit(e,terms){ var w=(e.lt+" "+e.lx).split(/[^a-z0-9\u00e0-\u00ff]+/); return terms.every(function(t){ return t.split(/[^a-z0-9\u00e0-\u00ff]+/).filter(Boolean).every(function(p){ var s=p.length>3?p.replace(/s$/,""):p; return w.some(function(x){ return p.length<3?x===p:x.indexOf(s)===0; }); }); }); }
+  function exCard(e){ return '<div class="hs-item hs-ex"><span class="hs-tag" style="background:#6C3483">NUR 211 exemplar</span><span class="hs-t">'+esc(e.t)+'</span><div class="hs-u">'+esc(e.u)+'</div>'+(e.l.length?e.l.map(function(l){ return '<a class="hs-exl" href="'+l.h+'"><span>'+esc(l.t)+'</span><small>'+esc(l.g)+'</small></a>'; }).join(""):'<div class="hs-snip">New this semester. No NUR 211 lesson yet.</div>')+'</div>'; }
   function run(){
     var q=inp.value.trim().toLowerCase(); clr.hidden=!q;
     if(q.length<2){ res.innerHTML=""; meta.hidden=true; return; }
     load().then(function(d){
       var terms=q.split(/\s+/).filter(Boolean), hits=[];
-      d.forEach(function(e){
+      var exs=d.filter(function(e){ return e.ex&&exHit(e,terms); });
+      d.forEach(function(e){ if(e.ex) return;
         for(var k=0;k<terms.length;k++){ if(e.lt.indexOf(terms[k])<0&&e.lx.indexOf(terms[k])<0) return; }
         var sc=0; terms.forEach(function(t){ if(e.lt.indexOf(t)>=0) sc+=50; var c=e.lx.split(t).length-1; sc+=Math.min(c,20); });
         if(e.lt.indexOf(q)>=0) sc+=100; hits.push([sc,e]);
       });
       hits.sort(function(a,b){return b[0]-a[0];});
-      meta.hidden=false; meta.textContent=hits.length?(hits.length+" lesson"+(hits.length===1?"":"s")+" found"+(hits.length>40?" — showing the top 40":"")):"No lessons found. Try a different word.";
-      res.innerHTML=hits.slice(0,40).map(function(h){ var e=h[1], url=(e.m==="F"?"NUR114_Final.html":"NUR114_Module"+e.m+".html")+"?hl="+encodeURIComponent(inp.value.trim())+"#"+e.id;
-        return '<a class="hs-item" href="'+url+'"><span class="hs-tag" style="background:'+COL[e.m]+'">'+(e.m==="F"?"Final":"Module "+e.m)+'</span><span class="hs-t">'+esc(e.t)+'</span><div class="hs-u">'+esc(e.u)+'</div><div class="hs-snip">'+snippet(e,terms)+'</div></a>'; }).join("");
+      meta.hidden=false; meta.textContent=(exs.length&&!hits.length)?"":hits.length?(hits.length+" lesson"+(hits.length===1?"":"s")+" found"+(hits.length>40?" — showing the top 40":"")):"No lessons found. Try a different word.";
+      res.innerHTML=exs.slice(0,4).map(exCard).join("")+hits.slice(0,40).map(function(h){ var e=h[1], url=(e.m==="F"?"NUR114_Final.html":e.m==="211-1"?"nur211/NUR211_Module1.html":"NUR114_Module"+e.m+".html")+"?hl="+encodeURIComponent(inp.value.trim())+"#"+e.id;
+        return '<a class="hs-item" href="'+url+'"><span class="hs-tag" style="background:'+COL[e.m]+'">'+(e.m==="F"?"NUR 114 Final":e.m==="211-1"?"NUR 211 · Module 1":"NUR 114 · Module "+e.m)+'</span><span class="hs-t">'+esc(e.t)+'</span><div class="hs-u">'+esc(e.u)+'</div><div class="hs-snip">'+snippet(e,terms)+'</div></a>'; }).join("");
     }).catch(function(){ meta.hidden=false; meta.textContent="Search couldn't load — open the hub once while online so it can be saved."; });
   }
   inp.addEventListener("focus",load);
