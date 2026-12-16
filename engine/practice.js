@@ -6,7 +6,7 @@
 (function(){
 "use strict";
 var MODN = (typeof MODULE !== "undefined" && MODULE.num) || (document.documentElement.getAttribute("data-mod") || "0");
-var KEY = "nur114-m" + MODN + ":practice";
+var KEY = (document.documentElement.getAttribute("data-course") || "nur114") + "-m" + MODN + ":practice";
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
 function save(st){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
 function ri(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }

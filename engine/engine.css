@@ -430,3 +430,10 @@ html:is([data-fz]) #app .matrix-table :is(th,td){overflow-wrap:normal;-webkit-hy
 @media (prefers-reduced-motion:reduce){.cg-opt{transition:none}.cg-opt:hover:not([disabled]){transform:none}}
 
 .xc-bar{display:flex;justify-content:flex-end;gap:8px;margin:4px 0 10px}.xc-btn{font:inherit;font-size:.85em;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line,#E2DFD3);background:var(--card,#fff);color:inherit;cursor:pointer}.xc-btn[disabled]{opacity:.45;cursor:default}
+
+.cloze-fix{display:inline-block;margin:0 4px 0 5px;padding:1px 8px;border-radius:8px;background:#E3F4EA;color:#14603F;font-weight:700;font-size:.95em}
+[data-theme="dark"] .cloze-fix{background:#163D2C;color:#A8E6C4}
+
+a.medlink{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1.5px}
+tr.medhit>td{background:#FFF3C4 !important}
+[data-theme="dark"] tr.medhit>td{background:#4A3F12 !important}

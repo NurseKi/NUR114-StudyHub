@@ -44,7 +44,9 @@ function shuffleOpts(q){
 }
 const TIMED = MODULE.timed || {};
 /* "Played" registry for game rows: {id:{at, best?}} — card games record their best %, other games are marked when played */
-const PLAYKEY = "nur114-m" + MODULE.num + ":played";
+/* Course id from <html data-course> (NUR 114 pages have none). Keeps each course's saved progress separate. */
+const COURSE = document.documentElement.getAttribute("data-course") || "nur114";
+const PLAYKEY = COURSE + "-m" + MODULE.num + ":played";
 let PLAYED = {}; try{ PLAYED = JSON.parse(localStorage.getItem(PLAYKEY)) || {}; }catch(e){ PLAYED = {}; }
 function isGameRow(id){ return !!id && id !== "game-misses" && (id.startsWith("game-") || id.startsWith("drill-") || id.startsWith("cards-") || id.startsWith("px-")); }
 function markPlayed(id, pct){ if(!isGameRow(id)) return; const p = PLAYED[id] || {}; p.at = Date.now(); if(typeof pct === "number" && (p.best === undefined || pct > p.best)) p.best = pct; PLAYED[id] = p; try{ localStorage.setItem(PLAYKEY, JSON.stringify(PLAYED)); }catch(e){} }
@@ -233,7 +235,7 @@ function clozeHTML(q){
     let opts = '<option value="">choose…</option>'+b.options.map((o,oi)=>'<option value="'+oi+'"'+(selVal===oi?" selected":"")+'>'+o+"</option>").join("");
     let cls = "blank-select";
     if(sub) cls += selVal===b.correct ? " right" : " wrong";
-    text = text.replace("{"+i+"}", '<select class="'+cls+'" data-cloze-blank="'+i+'"'+(sub?" disabled":"")+'>'+opts+"</select>");
+    text = text.replace("{"+i+"}", '<select class="'+cls+'" data-cloze-blank="'+i+'"'+(sub?" disabled":"")+'>'+opts+"</select>"+(sub && selVal!==b.correct ? '<span class="cloze-fix">→ '+b.options[b.correct]+'</span>' : ""));
   });
   let h = '<div class="q"><div class="sata-note">Drop-Down (Cloze) — choose the correct word for each blank</div>'+(q.stem?'<p class="stem">'+q.stem+"</p>":"")+'<p class="cloze-text">'+text+"</p>";
   const allAnswered = q.blanks.every((_,i)=>S.clozeSel[i]!==undefined);

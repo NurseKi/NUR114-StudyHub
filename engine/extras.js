@@ -25,7 +25,7 @@
 */
 (function(){
 "use strict";
-var MOD = +MODULE.num, NS = "nur114-m" + MOD + ":", PKEY = NS + "progress", MISS_ID = "game-misses", CLEAR_AT = 2;
+var MOD = +MODULE.num, NS = COURSE + "-m" + MOD + ":", PKEY = NS + "progress", MISS_ID = "game-misses", CLEAR_AT = 2;
 var hasOwn = function(o,k){ return Object.prototype.hasOwnProperty.call(o,k); };
 
 /* ---------- storage (every access guarded: private mode / blocked storage must never break the app) ---------- */
@@ -352,14 +352,15 @@ function goToBlock(bi){
 /* ---------- export / import / merge ---------- */
 function b64enc(s){ return btoa(unescape(encodeURIComponent(s))); }
 function b64dec(s){ return decodeURIComponent(escape(atob(s))); }
-function practiceGet(){ try{ return JSON.parse(localStorage.getItem("nur114-m" + MOD + ":practice")) || null; }catch(e){ return null; } }
-function exportObj(){ var o = JSON.parse(JSON.stringify(PG)); o.exported = Date.now(); var pr = practiceGet(); if(pr) o.practice = pr; return o; }
+function practiceGet(){ try{ return JSON.parse(localStorage.getItem(COURSE + "-m" + MOD + ":practice")) || null; }catch(e){ return null; } }
+function exportObj(){ var o = JSON.parse(JSON.stringify(PG)); o.exported = Date.now(); o.course = COURSE; var pr = practiceGet(); if(pr) o.practice = pr; return o; }
 function parseCode(txt){
   txt = String(txt || "").trim();
   if(!txt) return {err:"Paste a progress code (or choose a backup file) first."};
   var o = null;
   try{ o = JSON.parse(txt.charAt(0) === "{" ? txt : b64dec(txt.replace(/\s+/g, ""))); }catch(e){ return {err:"That doesn't look like a progress code. Copy the whole code from the other device and try again."}; }
   if(!o || typeof o !== "object") return {err:"That doesn't look like a progress code."};
+  if((o.course || "nur114") !== COURSE) return {err:"That code is from " + escH(String(o.course || "nur114")).toUpperCase().replace(/(\D)(\d)/, "$1 $2") + ". Load it in that course's app instead."};
   if(+o.module !== MOD) return {err:"That code is from " + (o.module ? "Module " + escH(o.module) : "a different app") + ". Load it in that module's app instead."};
   if(o.v !== 1) return {err:"That code was made by a newer version of the app. Update this page and try again."};
   var p = sanitize(o, true);
@@ -386,7 +387,7 @@ function mergeIn(inc){
       if(b.n > (a.n || 0)){ a.n = b.n; a.ok = b.ok; a.streak = b.streak; a.by = b.by || {}; c.games = (c.games || 0) + 1; }
       a.best = Math.max(a.best || 0, b.best || 0);
     });
-    try{ localStorage.setItem("nur114-m" + MOD + ":practice", JSON.stringify(loc)); }catch(e){}
+    try{ localStorage.setItem(COURSE + "-m" + MOD + ":practice", JSON.stringify(loc)); }catch(e){}
   }
   save(); applyBest(); syncMiss();
   return c;
@@ -597,7 +598,7 @@ document.addEventListener("click", function(e){
       var blob = new Blob([JSON.stringify(exportObj(), null, 1)], {type:"application/json"});
       var url = URL.createObjectURL(blob), a = document.createElement("a");
       var dt = new Date(), ds = dt.getFullYear() + "-" + ("0" + (dt.getMonth()+1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2);
-      a.href = url; a.download = "nur114-m" + MOD + "-progress-" + ds + ".json"; document.body.appendChild(a); a.click();
+      a.href = url; a.download = COURSE + "-m" + MOD + "-progress-" + ds + ".json"; document.body.appendChild(a); a.click();
       setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
       setMsg("hx-emsg", "ok", "Backup file saved (check your Downloads or Files app).");
     }catch(err){ setMsg("hx-emsg", "bad", "This browser couldn't make a file. Use “Copy my progress code” instead."); }
