@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NUR 114 Study Hub</title>
+<title>Nursing Study Hub</title>
 <style>
   :root{
     --bg:#FAF9F5; --card:#FFFFFF; --line:#E2DFD3; --ink:#0F5B52;
@@ -51,22 +51,33 @@
   .hs-u{font-size:12.5px;color:var(--dim)}
   .hs-snip{font-size:13.5px;color:#3a4d4f;margin-top:4px;line-height:1.45}
   .hs-snip mark{background:#FFF0B3;color:inherit;padding:0 1px;border-radius:2px}
+  .course{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;text-decoration:none;color:var(--text);cursor:pointer;list-style:none}
+  .course::-webkit-details-marker{display:none}
+  .course:hover{border-color:var(--ink)}
+  .cbar{width:7px;align-self:stretch;border-radius:6px;flex-shrink:0}
+  .ct{flex:1}.ct strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:20px}.ct small{color:var(--dim);font-size:13.5px}
+  .course .arrow{font-size:13px;color:var(--dim);transition:transform .2s}
+  .course-d[open] .course .arrow{transform:rotate(90deg)}
+  .course-d #modules{padding-left:12px}
 </style>
 </head>
 <body>
 <header><div class="bannerwrap">
-  <h1>NUR 114 Study Hub</h1>
+  <h1>Nursing Study Hub</h1>
 </div></header>
 
 <div class="wrap">
   <div class="hs-box"><span class="hs-ic" aria-hidden="true"><svg class="mg" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><input id="hsIn" class="hs-in" type="text" enterkeyhint="search" placeholder="Search every module (e.g., lithium, GCS, RhoGAM)" autocomplete="off" aria-label="Search every module"><button id="hsX" class="hs-x" type="button" aria-label="Clear search" hidden>×</button></div>
   <div id="hsMeta" class="hs-meta" hidden></div>
   <div id="hsRes" class="hs-res"></div>
-  <p class="lede"><strong>How this works:</strong> each module is its own study app — lessons, quizzes, and games. Search above to find a topic in any module, or tap a module below to expand it, then open it.</p>
+  <p class="lede"><strong>How this works:</strong> tap a course to open it. Each module is its own study app with lessons, quizzes, and games. Search finds a topic in any NUR 114 module.</p>
 
-  <div id="modules"></div>
+  <a class="course" href="nur211/index.html"><span class="cbar" style="background:#6C3483"></span><span class="ct"><strong>NUR 211</strong><small>Advanced Nursing Concepts</small></span><span class="status pending">Spring 2027</span><span class="arrow">▶</span></a>
 
-  <footer>Built module by module — ask Claude to add the next one whenever you're ready.</footer>
+  <details class="course-d" id="c114"><summary class="course"><span class="cbar" style="background:#0F5B52"></span><span class="ct"><strong>NUR 114</strong><small>Modules 1–5 and the Comprehensive Final</small></span><span class="status ready">Ready</span><span class="arrow">▶</span></summary>
+  <div id="modules"></div></details>
+
+  <footer>Nursing Study Hub</footer>
 </div>
 
 <script>
@@ -86,9 +97,11 @@ const MODULES = [
   { name:"Module 5 — Medical Emergencies", color:"#117864", status:"ready",
     desc:"Emergency Basics (ABCs, primary/secondary survey, intubation &amp; ETCO₂), Increased Intracranial Pressure, Hydrocephaly, Burns, Poisonings &amp; Overdoses, Shock, Submersion Injuries, Environmental Emergencies, Anaphylaxis, Emergency Preparedness, Crisis Intervention &amp; SANE, Medications, Med Math (with ABGs and ROME), Quick Reference, Master Charts, Worksheets (the 4 code pathways, Adult Cardiac Arrest, lung class activity, Luke Kwon case, class case study posters), Sky's Notes, a 25-question ABG quiz, and a Games unit (Run the Code, Name That Stage, Math Sprint, Med Match, flashcards, and more).",
     href:"NUR114_Module5.html" },
-  { name:"Comprehensive Final Exam", color:"#273746", status:"ready", desc:"Final Exam Overview and question breakdown, Practice Finals 1 &amp; 2 with score by area, Area Quizzes, Daily Mixed Review, Med Math, Quick Reference (The Final 50 + high-yield numbers by topic), Master Charts &amp; Acronyms, ECG &amp; Rhythm Strips, Games (Best 8 for the Final, comprehensive, timed, and by module), Format Drills, Flashcards, Class Activities &amp; Worksheets, A–Z Index &amp; Glossary, and Sky&#39;s Notes.", href:"NUR114_Final.html" },
+  { name:"Comprehensive Final Exam", color:"#273746", status:"ready", desc:"Final Exam Overview and question breakdown, Practice Finals 1 &amp; 2 with score by area, Area Quizzes, Daily Mixed Review, Med Math, Quick Reference (The Final 50 + high-yield numbers by topic), Master Charts &amp; Acronyms, ECG &amp; Rhythm Strips, Games (Best 8 for the Final, comprehensive, timed, and by module), Format Drills, Flashcards, Class Activities &amp; Worksheets, Exemplars A–Z, Medication Glossary, Labs &amp; Diagnostics, Glossary, and Sky&#39;s Notes.", href:"NUR114_Final.html" },
 ];
 
+// remember whether the NUR 114 list was open
+(function(){ var d = document.getElementById("c114"); try{ if(localStorage.getItem("hub:c114") === "1") d.open = true; }catch(e){} d.addEventListener("toggle", function(){ try{ localStorage.setItem("hub:c114", d.open ? "1" : "0"); }catch(e){} }); })();
 const container = document.getElementById("modules");
 MODULES.forEach((m, i) => {
   const card = document.createElement("div");
@@ -136,10 +149,10 @@ if (window.ResizeObserver) {
     navigator.serviceWorker.register("sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){
       var tries=0;
       (function check(){
-        caches.open("nur114-hub-v57").then(function(c){ return c.keys(); }).then(function(keys){
+        caches.open("nur114-hub-v58").then(function(c){ return c.keys(); }).then(function(keys){
           var n=keys.filter(function(k){ return /NUR114_Module\d\.html$/.test(k.url); }).length;
           var eng=keys.some(function(k){ return /engine\/engine\.js/.test(k.url); });
-          if(n && eng){ say("✓ Saved for offline use ("+n+" module"+(n===1?"":"s")+")."); }
+          if(n === 5 && eng){ say("✓ Saved for offline use ("+n+" module"+(n===1?"":"s")+")."); }
           else if(++tries<10){ say("Saving for offline use…"); setTimeout(check,1000); }
           else say("Couldn't save for offline use yet — reload this page while online.");
         });

@@ -1,9 +1,9 @@
 // Offline helper for the NUR 114 Study Hub.
 // Saves the hub and every module on the device so they open without internet.
 // When online, it checks for a newer version first (3-second limit), then falls back to the saved copy.
-const CACHE = "nur114-hub-v57";
+const CACHE = "nur114-hub-v58";
 const FILES = ["./", "index.html", "NUR114_Module1.html", "NUR114_Module2.html", "NUR114_Module3.html",
-               "NUR114_Module4.html", "NUR114_Module5.html", "NUR114_Final.html", "search_index.json",
+               "NUR114_Module4.html", "NUR114_Module5.html", "NUR114_Final.html", "search_index.json", "medlinks.js",
                // shared study engine (used by every module)
                "engine/engine.css", "engine/early.js", "engine/engine.js", "engine/extras.js", "engine/cardgames.js", "engine/practice.js"];
 
@@ -19,7 +19,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.startsWith("nur114-hub-") && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -27,6 +27,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  if (new URL(req.url).pathname.includes("/nur211/")) return;   // NUR 211 has its own offline helper
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(req, {ignoreSearch: true});
