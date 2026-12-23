@@ -152,7 +152,7 @@ if (window.ResizeObserver) {
     navigator.serviceWorker.register("sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){
       var tries=0;
       (function check(){
-        caches.open("nur114-hub-v62").then(function(c){ return c.keys(); }).then(function(keys){
+        caches.open("nur114-hub-v67").then(function(c){ return c.keys(); }).then(function(keys){
           var n=keys.filter(function(k){ return /NUR114_Module\d\.html$/.test(k.url); }).length;
           var eng=keys.some(function(k){ return /engine\/engine\.js/.test(k.url); });
           return caches.match("nur211/NUR211_Module1.html").then(function(m211){
@@ -197,8 +197,8 @@ if (window.ResizeObserver) {
       });
       hits.sort(function(a,b){return b[0]-a[0];});
       meta.hidden=false; meta.textContent=(exs.length&&!hits.length)?"":hits.length?(hits.length+" lesson"+(hits.length===1?"":"s")+" found"+(hits.length>40?" — showing the top 40":"")):"No lessons found. Try a different word.";
-      res.innerHTML=exs.slice(0,4).map(exCard).join("")+hits.slice(0,40).map(function(h){ var e=h[1], url=(e.m==="F"?"NUR114_Final.html":e.m==="211-1"?"nur211/NUR211_Module1.html":"NUR114_Module"+e.m+".html")+"?hl="+encodeURIComponent(inp.value.trim())+"#"+e.id;
-        return '<a class="hs-item" href="'+url+'"><span class="hs-tag" style="background:'+COL[e.m]+'">'+(e.m==="F"?"NUR 114 Final":e.m==="211-1"?"NUR 211 · Module 1":"NUR 114 · Module "+e.m)+'</span><span class="hs-t">'+esc(e.t)+'</span><div class="hs-u">'+esc(e.u)+'</div><div class="hs-snip">'+snippet(e,terms)+'</div></a>'; }).join("");
+      res.innerHTML=exs.slice(0,4).map(exCard).join("")+hits.slice(0,40).map(function(h){ var e=h[1], url=(e.h?e.h.split("#")[0]:e.m==="F"?"NUR114_Final.html":e.m==="211-1"?"nur211/NUR211_Module1.html":"NUR114_Module"+e.m+".html")+"?hl="+encodeURIComponent(inp.value.trim())+"#"+e.id;
+        return '<a class="hs-item" href="'+url+'"><span class="hs-tag" style="background:'+(COL[e.m]||"#6C3483")+'">'+(e.g?e.g:e.m==="F"?"NUR 114 Final":e.m==="211-1"?"NUR 211 · Module 1":"NUR 114 · Module "+e.m)+'</span><span class="hs-t">'+esc(e.t)+'</span><div class="hs-u">'+esc(e.u)+'</div><div class="hs-snip">'+snippet(e,terms)+'</div></a>'; }).join("");
     }).catch(function(){ meta.hidden=false; meta.textContent="Search couldn't load — open the hub once while online so it can be saved."; });
   }
   inp.addEventListener("focus",load);
