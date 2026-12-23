@@ -444,3 +444,50 @@ tr.medhit>td{background:#FFF3C4 !important}
 .seg-btn span{flex:1}.seg-btn small{font-weight:600;font-size:.78em;color:var(--dim)}.seg-btn b{font-size:18px;width:18px;text-align:center}
 .seg.open .seg-btn{border-bottom:1px solid var(--line)}.seg .row:last-child{border-bottom:0}
 html[data-theme=dark] .seg{background:transparent}html[data-theme=dark] .seg-btn{background:none}
+/* ---------- coach tools: Professor K Quiz + FDAR practice (engine/coach.js) ---------- */
+.pk-mount,.fd-mount{display:block}
+.pk-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:14px 0}
+.pk-card h4{margin:0 0 8px}
+.pk-lead{margin:0 0 12px}
+.pk-dim{color:var(--dim);font-size:13.5px;margin:8px 0}
+.pk-tip{border-left:3px solid var(--tip);background:var(--tipbg);padding:8px 12px;border-radius:6px;font-size:14px}
+.pk-lab{display:block;font-weight:700;font-size:14px;margin:8px 0}
+.pk-lab select{display:block;margin-top:6px;width:100%;max-width:100%;font:inherit;font-weight:400;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+.pk-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pk-chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;background:var(--card)}
+.pk-chip.on{border-color:var(--ink);background:var(--selbg);color:var(--ink);font-weight:700}
+.pk-step{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.pk-in{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);margin-top:6px}
+.pk-opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.pk-opt.good{border-color:var(--ok);background:var(--okbg)}
+.pk-opt.bad{border-color:var(--no);background:var(--nobg)}
+.pk-otext b{display:inline-block;min-width:18px}
+.pk-marks{display:flex;gap:8px;margin-top:8px}
+.pk-m{border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:13.5px;font-weight:700;background:var(--card)}
+.pk-m.on.r{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.pk-m.on.w{border-color:var(--no);color:var(--no);background:var(--nobg)}
+.pk-key{font-size:13px;font-weight:700;margin-top:6px}
+.pk-tag{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0;background:var(--card)}
+.pk-tag small{display:block;color:var(--dim)}
+.pk-tag.on{border-color:var(--ink);background:var(--selbg)}
+.pk-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:8px 0}
+.pk-links button{color:var(--ink);font-weight:700;font-size:14px;text-align:left}
+.pk-quiet{color:var(--dim)!important;font-weight:600!important}
+.pk-bar{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 2.2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.pk-track{height:10px;border-radius:5px;background:var(--surf2,#EEE);overflow:hidden}
+.pk-track i{display:block;height:100%;background:var(--ink)}
+.pk-bar b{text-align:right}
+.fd-list{display:flex;flex-direction:column;gap:8px}
+.fd-item{display:block;text-align:left;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.fd-item small{display:block;color:var(--dim)}
+.fd-scene{border-left:3px solid var(--ink);padding:2px 12px;margin:10px 0 14px}
+.fd-scene p{margin:6px 0}
+.fd-lab{display:block;margin-top:12px}
+.fd-lab small{display:block;color:var(--dim);font-size:13px;margin:2px 0 4px}
+.fd-ta{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);resize:vertical}
+.fd-checks{list-style:none;padding:0;margin:4px 0 0;font-size:13px}
+.fd-checks li.y{color:var(--ok)}
+.fd-checks li.n{color:var(--dim)}
+.fd-self{display:block;font-size:14px;margin:6px 0}
+.fd-model th{width:2em;vertical-align:top}
