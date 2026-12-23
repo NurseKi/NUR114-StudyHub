@@ -1,8 +1,10 @@
 // Offline helper for NUR 211 only. NUR 114 has its own (../sw.js), so updating one course never re-downloads the other.
 // Saves this course's pages on the device so they open without internet.
 // When online, it checks for a newer version first (3-second limit), then falls back to the saved copy.
-const CACHE = "nur211-hub-v8";
+const CACHE = "nur211-hub-v38";
 const FILES = ["./", "index.html", "NUR211_Module1.html", "exemplars.html",
+               "NUR211_Medications.html", "NUR211_MedMath.html", "NUR211_QuickReference.html", "NUR211_MasterCharts.html", "NUR211_FDAR.html", "NUR211_TestTips.html", "NUR211_Guides.html", "NUR211_MedGlossary.html", "NUR211_AZ_Index.html",
+               "onepagers/vent.jpg", "onepagers/nippv.jpg", "onepagers/hypox.jpg", "onepagers/ards.jpg", "onepagers/chest.jpg", "onepagers/masks.jpg", "onepagers/nasal.jpg", "onepagers/acidbase.jpg", "onepagers/pulseox.jpg", "onepagers/etco2.jpg", "onepagers/nmb.jpg", "onepagers/pad.jpg", "onepagers/cvp.jpg", "onepagers/highpressure.jpg", "onepagers/weaning.jpg", "onepagers/volumeac.jpg", "onepagers/trach.jpg", "onepagers/blood.jpg", "onepagers/pac.jpg", "onepagers/intubation1.jpg", "onepagers/intubation2.jpg", "onepagers/intubation3.jpg", "onepagers/intubation4.jpg",
                // shared study engine (one copy for every course)
                "../engine/engine.css", "../engine/early.js", "../engine/engine.js", "../engine/extras.js", "../engine/cardgames.js", "../engine/practice.js", "../engine/coach.js", "../medlinks.js"];
 
