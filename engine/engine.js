@@ -476,7 +476,31 @@ function unitSectionCollapsibleHTML(u, ui){
   return h;
 }
 
+// Flat pages (MODULE.flat, e.g. NUR 211 Semester Toolkit pages): no unit toggles, no Expand/Collapse all; groups are plain headings, always open.
+function flatHome(){
+  let h = "";
+  UNITS.forEach((u,ui)=>{
+    if(UNITS.length > 1) h += '<h3 class="flat-unit">'+u.title+'</h3>';
+    const row = id=>{ const x=L[id], q=QUIZ[id], b=S.best[id]; return '<button class="row" data-l="'+id+'"><span class="t">'+x.title+timedSub(id)+"</span>"+(q && b!==undefined ? '<span class="s">'+fmtScore(b)+"/"+q.length+"</span>" : "")+(q ? '<span class="qz" data-q="'+id+'">Quiz</span>' : "")+"</button>"; };
+    if(!u.segments){ h += u.lessons.filter(l=>l.id!=="game-misses").map(l=>row(l.id)).join(""); return; }
+    // lessons outside every group sit on top as plain rows; module (or topic) groups are drop-downs, closed until tapped
+    const inSeg = new Set(u.segments.flatMap(sg=>sg.ids));
+    h += u.lessons.filter(l=>!inSeg.has(l.id) && l.id!=="game-misses").map(l=>row(l.id)).join("");
+    u.segments.forEach((sg,i)=>{
+      const k = ui+":"+i;   // groups start closed (her call): pages get long as modules are added
+      const open = !!S.openSegs[k];
+      h += '<div class="seg'+(open?" open":"")+'"><button type="button" class="seg-btn" aria-expanded="'+open+'" data-segtoggle="'+k+'"><span>'+sg.title+'</span><small>'+sg.ids.length+(sg.ids.length===1?" lesson":" lessons")+'</small><b aria-hidden="true">'+(open?"\u2212":"+")+'</b></button>';
+      if(open && sg.groups){   // a module with its own groups (e.g. Guides / ICU One-Pagers): drop-downs inside the module's drop-down
+        h += '<div class="seg-sub">' + sg.groups.map((g,j)=>{ const kk = k+":"+j, o = !!S.openSegs[kk];
+          return '<div class="seg'+(o?" open":"")+'"><button type="button" class="seg-btn" aria-expanded="'+o+'" data-segtoggle="'+kk+'"><span>'+g.title+'</span><small>'+g.ids.length+(g.ids.length===1?" lesson":" lessons")+'</small><b aria-hidden="true">'+(o?"\u2212":"+")+'</b></button>'+(o ? g.ids.map(row).join("") : "")+'</div>'; }).join("") + '</div>';
+      } else if(open) h += sg.ids.map(row).join("");
+      h += "</div>";
+    });
+  });
+  return h;
+}
 function home(){
+  if(MODULE.flat) return flatHome();
   let h = '<p class="lede"><strong>How to use this:</strong> Each topic features a lesson ending with one review question. Many topics also include a standalone 5-question quiz (including select-all-that-apply items) — tap a title to read, or Quiz where available to jump straight to the questions. The colored dot next to each unit carries through to that unit\'s lessons and quizzes.</p>';
 
   const anyOpen = UNITS.some((u,ui)=> u.group ? S.openGroups[u.group] : S.openUnits[ui]);
@@ -736,7 +760,7 @@ app.addEventListener("click", e=>{
     S.rfb = {fb:c.fb, good:c.good}; S.node = c.next;
     draw(); scrollTo(0,0); return;
   }
-  if(t.dataset.l) return nav("lesson",{id:t.dataset.l});
+  if(t.dataset.l){ if(!L[t.dataset.l] && typeof XLINK !== "undefined" && XLINK[t.dataset.l]){ location.href = XLINK[t.dataset.l]; return; } return nav("lesson",{id:t.dataset.l}); }
   if(t.dataset.home) return nav("home");
   if(t.dataset.tab !== undefined){
     S.activeTab = +t.dataset.tab;
@@ -898,7 +922,9 @@ app.addEventListener("click", e=>{
   if(t.dataset.next) return goNext();
 });
 
-const initialHash = location.hash.slice(1);
+const FLAT_ONE = MODULE.flat && UNITS.reduce((n,u)=>n+u.lessons.length,0) === 1 ? UNITS[0].lessons[0].id : null;
+if(FLAT_ONE){ back.onclick = () => { location.href = "index.html"; }; }
+const initialHash = location.hash.slice(1) || FLAT_ONE || "";
 if(initialHash && L[initialHash]){
   nav("lesson", {id: initialHash});
 } else {

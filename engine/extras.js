@@ -450,6 +450,9 @@ function decorateHome(){
     var c = chipsHTML(b.dataset.l); if(c && !t.querySelector(".bx-chips")) t.insertAdjacentHTML("beforeend", '<span class="bx-chips">' + c + '</span>');
   });
   decorateFilter();
+  // flat pages with nothing to score (Med Glossary, A–Z Index, Tips, FDAR) get no progress box
+  var hasScores = !MODULE.flat || UNITS.some(function(u){ return u.lessons.some(function(l){ return (QUIZ[l.id] && QUIZ[l.id].length) || l.check; }); });
+  if(!hasScores) return;
   var f = document.createElement("div"); f.id = "hx-foot";
   f.innerHTML = '<details class="hx-sync"' + (SYNC_OPEN ? " open" : "") + '><summary>Save / move my progress</summary><div class="bd">' +
     '<p>Your scores, read lessons, and misses are saved in this browser only. To move them to another phone or computer, copy a code here and load it there.</p>' +

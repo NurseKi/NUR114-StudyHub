@@ -491,3 +491,5 @@ html[data-theme=dark] .seg{background:transparent}html[data-theme=dark] .seg-btn
 .fd-checks li.n{color:var(--dim)}
 .fd-self{display:block;font-size:14px;margin:6px 0}
 .fd-model th{width:2em;vertical-align:top}
+.flat-unit{font-family:Georgia,"Times New Roman",serif;font-size:18px;margin:22px 2px 6px}
+.seg-sub{padding:2px 0 6px 12px}.seg-sub .seg{margin:6px 0}

@@ -8,7 +8,7 @@
 var app = document.getElementById("app");
 if(!app || typeof MODULE === "undefined") return;
 var COURSE = document.documentElement.getAttribute("data-course") || "nur114", MOD = +MODULE.num;
-var KEYP = COURSE + "-m" + MOD + ":profk", KEYF = COURSE + "-m" + MOD + ":fdar";
+var KEYP = COURSE + "-m" + MOD + ":profk", KEYF = MODULE.fdarKey || (COURSE + "-m" + MOD + ":fdar");
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function load(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; }catch(e){ return d; } }
 function save(k, o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){} }
@@ -30,7 +30,7 @@ var BANK = null;
 function buildBank(){
   if(BANK) return BANK;
   BANK = [];
-  UNITS.forEach(function(u){
+  UNITS.concat(typeof PROFK_EXTRA !== "undefined" ? PROFK_EXTRA : []).forEach(function(u){
     if(SKIP_UNIT.test(String(u.title))) return;
     u.lessons.forEach(function(l){
       var qs = (typeof QUIZ !== "undefined" && QUIZ[l.id]) ? QUIZ[l.id].slice() : [];
@@ -45,6 +45,7 @@ function buildBank(){
   });
   return BANK;
 }
+function lt(id){ if(L[id]) return L[id].title; var b = buildBank().find(function(x){ return x.lid === id; }); return b ? b.lt : id; }
 function plain(h){ return String(h).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&"); }
 var P = {stage:"setup", unit:"all", n:10};
 function store(){ var o = load(KEYP, null); if(!o || !o.tally) o = {v:1, tally:{content:0, misread:0, priority:0}, sittings:[], lessons:{}}; return o; }
@@ -70,7 +71,7 @@ function pkPatterns(){
   if(top && top[1]) h += '<p class="pk-tip">' + ADVICE[top[0]] + '</p>';
   h += '<p class="pk-dim">Sittings: ' + o.sittings.length + ' · last 5: ' + o.sittings.slice(-5).map(function(s){ return s.score + '/' + s.n; }).join(", ") + '</p>';
   var weak = Object.keys(o.lessons).map(function(k){ return [k, o.lessons[k]]; }).filter(function(x){ return typeof L !== "undefined" && L[x[0]]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 5);
-  if(weak.length) h += '<p class="pk-dim">Content gaps by lesson:</p><div class="pk-links">' + weak.map(function(x){ return '<button type="button" data-l="' + x[0] + '">' + L[x[0]].title + ' (' + x[1] + ')</button>'; }).join("") + '</div>';
+  if(weak.length) h += '<p class="pk-dim">Content gaps by lesson:</p><div class="pk-links">' + weak.map(function(x){ return '<button type="button" data-l="' + x[0] + '">' + lt(x[0]) + ' (' + x[1] + ')</button>'; }).join("") + '</div>';
   h += '<div class="acts"><button type="button" class="pk-quiet" data-pk-reset="1">' + (P.armReset ? "Tap again to clear my tally" : "Clear my tally") + '</button></div>';
   return h + '</div>';
 }
