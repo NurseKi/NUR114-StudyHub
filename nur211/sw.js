@@ -1,10 +1,10 @@
 // Offline helper for NUR 211 only. NUR 114 has its own (../sw.js), so updating one course never re-downloads the other.
 // Saves this course's pages on the device so they open without internet.
 // When online, it checks for a newer version first (3-second limit), then falls back to the saved copy.
-const CACHE = "nur211-hub-v6";
+const CACHE = "nur211-hub-v8";
 const FILES = ["./", "index.html", "NUR211_Module1.html", "exemplars.html",
                // shared study engine (one copy for every course)
-               "../engine/engine.css", "../engine/early.js", "../engine/engine.js", "../engine/extras.js", "../engine/cardgames.js", "../engine/practice.js", "../medlinks.js"];
+               "../engine/engine.css", "../engine/early.js", "../engine/engine.js", "../engine/extras.js", "../engine/cardgames.js", "../engine/practice.js", "../engine/coach.js", "../medlinks.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
