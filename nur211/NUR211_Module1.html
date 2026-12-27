@@ -86,7 +86,7 @@ const CVAD_UNIT = { title:"Central Venous Access Devices (PRL)", sub:"Self-study
  {img:FIGS.cvad, caption:"Same destination, four different routes: every tip ends in the superior vena cava."},
  {h:"Compare the devices"},
  {table:{head:["Device","How long","Best for","Trade-off"],rows:[
-  ["<strong>Nontunneled</strong> central line","Short term (about 5–7 days)","Emergencies, several infusions at once, CVP","<strong>Highest infection risk</strong>"],
+  ["<strong>Nontunneled</strong> central line","Short term (under 14 days)","Emergencies, several infusions at once, CVP","<strong>Highest infection risk</strong>"],
   ["<strong>PICC</strong>","Weeks to months","Long antibiotic courses, parenteral nutrition, frequent blood draws","No BP or needle sticks in that arm; clot risk"],
   ["<strong>Tunneled</strong> (Hickman, Groshong)","Long term","Chemo, nutrition, dialysis","Surgical insertion and removal"],
   ["<strong>Implanted port</strong>","A year or more","Therapy that comes and goes, such as chemo","A needle stick each time; trained staff only"],
@@ -223,7 +223,8 @@ const VENT_UNIT = { title:"Airway &amp; Ventilation", sub:"Open the airway, read
  {h:"Least invasive first"},
  {p:"Reposition, then deep breathing and cough, then incentive spirometer, fluids and humidity, then suction."},
  {h:"Oxygen devices"},
- {table:{head:["Device","Flow","FiO₂","Remember"],rows:[["<strong>Nasal cannula</strong>","1–6 L/min","24–44%","Humidify at higher flows; check skin at the ears"],["<strong>Simple mask</strong>","5–8 L/min","40–60%","Never below 5 L, or the client rebreathes CO₂"],["<strong>Venturi mask</strong>","4–10 L/min","24–55%","<strong>Most exact</strong> FiO₂; good for COPD"],["<strong>Nonrebreather</strong>","6–15 L/min","60–100%","Keep the bag inflated"]]}},
+ {table:{head:["Device","Flow","FiO₂","Remember"],rows:[["<strong>Nasal cannula</strong>","1–6 L/min","21–44% (about 4% more per liter)","Humidify at higher flows; check skin at the ears and nose"],["<strong>Simple mask</strong>","5–10 L/min","40–60%","Never below 5 L, or the client rebreathes CO₂"],["<strong>Venturi mask</strong>","4–15 L/min","25–60%","<strong>Most exact</strong> FiO₂; good for COPD"],["<strong>Nonrebreather</strong>","10 L/min or more","80–95%","Highest without a tube. Snug fit; keep the bag inflated."],["<strong>High-flow nasal cannula</strong>","Up to 40 L/min","21–100%","Heated and fully humidified. Watch SpO₂ closely for 30–60 minutes after switching."],["<strong>Face tent</strong>","Up to 10 L/min","21–50%","Humidity for clients who feel smothered by a mask"],["<strong>Trach collar or T-piece</strong>","10 L/min or more","Varies","Always humidified; the collar is more comfortable"]]}},
+ {p:"<em>Device ranges from Morton (your textbook). Other books give slightly different numbers.</em>"},
  {h:"Obstructed airway"},
  {list:["<strong>Coughing or speaking:</strong> let the client cough. Stay close.","<strong>Can't cough, speak, or breathe:</strong> abdominal thrusts. Use chest thrusts in pregnancy. For an infant, 5 back blows, then 5 chest thrusts.","<strong>Becomes unresponsive:</strong> call for help and start CPR. Look in the mouth before breaths, and remove an object only if you can see it.","<strong>Tongue blocking the airway:</strong> head tilt–chin lift, or <strong>jaw thrust</strong> if the neck could be injured"]},
  {h:"The four questions"},
@@ -232,9 +233,9 @@ const VENT_UNIT = { title:"Airway &amp; Ventilation", sub:"Open the airway, read
 { id:"gx-ett", title:"ET Tubes &amp; Tracheostomies", kicker:"Placement, cuff pressure, suctioning, and the tube that comes out", blocks:[
  {hook:"<strong>First-line priority:</strong> after intubation, confirm the tube is in the <strong>trachea</strong>. CO₂ detector first, then breath sounds on both sides, then chest X-ray for depth."},
  {h:"Endotracheal tube (ETT)"},
- {list:["<strong>CO₂ detector:</strong> yellow = CO₂ is present. Purple = no CO₂, so the tube may be in the esophagus.","<strong>Sounds only on the right:</strong> the tube slid into the right main bronchus. Notify the provider so it can be pulled back.","Chart the centimeter mark at the teeth or lip, and check it every shift","<strong>Cuff pressure 20–30 cm H₂O.</strong> Too low: air leak and aspiration. Too high: damage to the trachea. Measure with a manometer every shift.","Use a bite block if the client bites. Move the tube to the other side of the mouth to protect the skin."]},
+ {list:["<strong>CO₂ detector:</strong> yellow = CO₂ is present. Purple = no CO₂, so the tube may be in the esophagus.","<strong>Sounds only on the right:</strong> the tube slid into the right main bronchus. Notify the provider so it can be pulled back.","Chart the centimeter mark at the teeth or lip, and check it every shift","<strong>Cuff pressure 20–30 cm H₂O</strong> (Morton, your textbook: 20–25 mm Hg by manometer, the lowest pressure with no leak, checked every 6–8 hours). Too low: air leak and aspiration. Too high: damage to the trachea. Measure with a manometer every shift.","Use a bite block if the client bites. Move the tube to the other side of the mouth to protect the skin."]},
  {h:"Tracheostomy"},
- {list:["For long-term ventilation, or to bypass a blocked upper airway","<strong>At the bedside, always:</strong> obturator, a spare trach of the same size and one size smaller, suction, and a bag-valve mask","Ties snug enough for <strong>one finger</strong>. Change ties with a second person holding the tube.","Humidified oxygen, because the nose no longer warms and moistens the air","Clean the site and change the dressing once a shift and when soiled, with sterile technique"]},
+ {list:["For long-term ventilation, or to bypass a blocked upper airway","<strong>At the bedside, always:</strong> obturator, a spare trach of the same size and one size smaller, suction, and a bag-valve mask","Ties snug enough for <strong>one to two fingers</strong>. Change ties with a second person holding the tube.","Humidified oxygen, because the nose no longer warms and moistens the air","Clean the site and change the dressing once a shift and when soiled, with sterile technique"]},
  {h:"Suctioning"},
  {list:["<strong>Only when needed:</strong> coarse sounds, visible secretions, high-pressure alarm, falling SpO₂","<strong>100% oxygen before and after</strong>","Sterile technique, or a closed in-line catheter","Suction on the way <strong>out</strong>, for <strong>10 seconds or less</strong>","<strong>Stop</strong> for a slow heart rate, a dysrhythmia, or dropping SpO₂, and give oxygen"]},
  {h:"The tube came out"},
@@ -245,9 +246,9 @@ const VENT_UNIT = { title:"Airway &amp; Ventilation", sub:"Open the airway, read
 { id:"gx-vent", title:"Ventilator Settings, Modes &amp; Alarms", kicker:"What each dial does and what each alarm means", blocks:[
  {hook:"<strong>First-line priority:</strong> when an alarm sounds, look at the <strong>client</strong> first. If you can't fix the cause fast, disconnect and use the <strong>bag-valve mask with 100% oxygen</strong>."},
  {h:"Settings"},
- {table:{head:["Setting","What it is","Watch for"],rows:[["<strong>Rate</strong>","Breaths per minute","Changes CO₂"],["<strong>Tidal volume</strong>","Air per breath, often 6–10 mL/kg of ideal weight; 4–6 in ARDS","Changes CO₂; too much injures the lung"],["<strong>FiO₂</strong>","Percent oxygen, 21–100%","Use the lowest that works. High levels for a long time are toxic."],["<strong>Pressure limit</strong>","The highest pressure allowed; the breath stops there","Sets off the high-pressure alarm"],["<strong>PEEP</strong>","Pressure left at the end of a breath out; keeps alveoli open","<strong>Low BP</strong> (less blood returns to the heart) and <strong>pneumothorax</strong>"]]}},
+ {table:{head:["Setting","What it is","Watch for"],rows:[["<strong>Rate</strong>","Breaths per minute","Changes CO₂"],["<strong>Tidal volume</strong>","Air per breath, about 5–8 mL/kg of ideal weight; under 6 in ARDS","Changes CO₂; too much injures the lung"],["<strong>FiO₂</strong>","Percent oxygen, 21–100%","Use the lowest that works. High levels for a long time are toxic."],["<strong>Pressure limit</strong>","The highest pressure allowed; the breath stops there","Sets off the high-pressure alarm"],["<strong>PEEP</strong>","Pressure left at the end of a breath out; keeps alveoli open","<strong>Low BP</strong> (less blood returns to the heart) and <strong>pneumothorax</strong>"]]}},
  {h:"Modes, from most support to least"},
- {table:{head:["Mode","Who does the work","Use"],rows:[["<strong>CMV</strong> (controlled)","The ventilator does everything","Paralyzed, apneic, or in surgery"],["<strong>AC</strong> (assist-control)","Set rate and volume. Extra breaths also get the <strong>full</strong> set volume.","Very ill clients. Fast breathing can cause <strong>respiratory alkalosis</strong>."],["<strong>SIMV</strong>","Set breaths, timed with the client. Extra breaths are the client's <strong>own</strong> size.","Weaning"],["<strong>PSV</strong> (pressure support)","The client starts every breath; the ventilator gives a boost","Weaning. The client must be able to breathe."],["<strong>PCV</strong> (pressure control)","Set pressure; the volume varies","Stiff lungs, such as ARDS"]]}},
+ {table:{head:["Mode","Who does the work","Use"],rows:[["<strong>CMV</strong> (controlled)","The ventilator does everything","Paralyzed, apneic, or in surgery"],["<strong>AC</strong> (assist-control)","Set rate and volume. Extra breaths also get the <strong>full</strong> set volume.","Very ill clients. Fast breathing can cause <strong>respiratory alkalosis</strong>."],["<strong>SIMV</strong>","Set breaths, timed with the client. Extra breaths are the client's <strong>own</strong> size.","Older weaning mode; often paired with pressure support"],["<strong>PSV</strong> (pressure support)","The client starts every breath; the ventilator gives a boost","Weaning. The client must be able to breathe."],["<strong>PCV</strong> (pressure control)","Set pressure; the volume varies","Stiff lungs, such as ARDS"]]}},
  {h:"Noninvasive ventilation"},
  {list:["<strong>CPAP:</strong> one constant pressure. Keeps the airway open.","<strong>BiPAP:</strong> higher pressure in, lower pressure out. Also helps clear CO₂.","The client must be <strong>awake, breathing, and able to protect the airway</strong>. Vomiting or a falling level of consciousness means stop and reassess.","Check the skin on the bridge of the nose"]},
  {h:"Alarms"},
@@ -283,9 +284,9 @@ const VENT_UNIT = { title:"Airway &amp; Ventilation", sub:"Open the airway, read
 { id:"gx-wean", title:"Weaning &amp; Extubation", kicker:"Is the client ready, and what happens after the tube is out", blocks:[
  {hook:"<strong>First-line priority:</strong> after extubation, <strong>stridor</strong> is an airway emergency. Stay, give oxygen, and call for help."},
  {h:"Ready to come off?"},
- {table:{head:["Check","Goal"],rows:[["<strong>Breathing</strong>","Rate below 24, no accessory muscle use, own tidal volume at least 3–5 mL/kg"],["<strong>Oxygen</strong>","SpO₂ above 90%, PaO₂ above 60"],["<strong>ABG</strong>","pH above 7.35, PaCO₂ below 45"],["<strong>Heart</strong>","Heart rate and BP within 15% of baseline, no dysrhythmias"],["<strong>Airway</strong>","Awake, strong cough and gag, air moves around the tube with the cuff down"],["<strong>Cause</strong>","The reason for the ventilator is getting better"]]}},
+ {table:{head:["Check","Goal"],rows:[["<strong>Breathing</strong>","Rate below 24, no accessory muscle use, own tidal volume at least 3–5 mL/kg"],["<strong>Oxygen</strong>","SpO₂ above 90% on FiO₂ 40% or less and PEEP 5 or less (P/F above 150–200)"],["<strong>ABG</strong>","pH above 7.35, PaCO₂ below 45"],["<strong>Heart</strong>","Heart rate and BP within 15% of baseline, no dysrhythmias"],["<strong>Airway</strong>","Awake, strong cough and gag, air moves around the tube with the cuff down"],["<strong>Cause</strong>","The reason for the ventilator is getting better"]]}},
  {h:"Step down the support"},
- {p:"A common path: <strong>AC → SIMV → CPAP or pressure support → T-piece or trach collar → oxygen alone</strong>. A client who can't be weaned in about 10–14 days may need a tracheostomy."},
+ {p:"Today's usual path (Morton): <strong>AC → pressure support turned down step by step, with a daily breathing trial on CPAP, low pressure support, or a T-piece → oxygen alone</strong>. SIMV weaning is older practice; set below about 4 breaths a minute, it tires the client. A trach is now considered early (often after 3–7 days) once a long ventilator course is expected."},
  {h:"During a breathing trial"},
  {list:["Start in the morning when the client is rested. Sit the client up and explain each step.","Sedation is turned down so the client can breathe and follow directions","<strong>Stop the trial</strong> for a rate above 35, SpO₂ below 90%, a fast or irregular heart, sweating, or agitation. Put the client back on the earlier settings and notify the provider."]},
  {h:"Extubation"},
@@ -343,12 +344,12 @@ const CHEST_UNIT = { title:"Chest Injuries, Chest Tubes &amp; Surgery", sub:"Air
  {h:"Where it goes"},
  {list:["Usual site: <strong>4th–5th intercostal space</strong> on the side of the chest, within the \"triangle of safety\"","<strong>Air rises:</strong> a tube for air may go high, at the 2nd space in front","<strong>Fluid sinks:</strong> a tube for blood or fluid sits lower, at the side"]},
  {h:"Normal or not?"},
- {table:{head:["Chamber","Normal","Not normal"],rows:[["<strong>Collection</strong>","Drainage slows and gets lighter. Mark the level and time.","<strong>More than 100 mL/hour</strong>, or a sudden gush of bright red blood: notify the provider New or spreading <strong>crepitus</strong> (crackling under the skin) around the site: notify."],["<strong>Water seal</strong> (2 cm)","<strong>Tidaling:</strong> up with a breath in, down with a breath out. Bubbling now and then with a pneumothorax, such as with a cough.","<strong>Continuous bubbling = air leak.</strong>"],["<strong>Suction</strong>","Wet system: gentle, steady bubbling. Dry system: the float or bellows shows it's working.","Violent bubbling only evaporates the water faster"]]}},
+ {table:{head:["Chamber","Normal","Not normal"],rows:[["<strong>Collection</strong>","Drainage slows and gets lighter. Mark the level and time.","<strong>More than 100 mL/hour</strong>, or a sudden gush of bright red blood: notify the provider. (Morton reports at more than 200 mL/hour, or more than 250 mL/hour for 2 hours after trauma; reporting at 100 is the safe choice until Professor K says otherwise.) New or spreading <strong>crepitus</strong> (crackling under the skin) around the site: notify."],["<strong>Water seal</strong> (2 cm)","<strong>Tidaling:</strong> up with a breath in, down with a breath out. Bubbling now and then with a pneumothorax, such as with a cough.","<strong>Continuous bubbling = air leak.</strong>"],["<strong>Suction</strong>","Wet system: gentle, steady bubbling. Dry system: the float or bellows shows it's working.","Violent bubbling only evaporates the water faster"]]}},
  {p:"On a ventilator, tidaling is <strong>reversed</strong>. If tidaling <strong>stops</strong>, either the lung has re-expanded or the tubing is kinked or clotted. Check the client and the tubing to tell which."},
  {h:"Every assessment"},
  {list:["Breath sounds, breathing effort, SpO₂, pain, at least every 2 hours at first","Dressing dry and sealed. Feel for crackling under the skin. Mark the edge and report if it's new or spreading.","No kinks or hanging loops, connections taped, box upright","Turn, cough, deep breathe, and walk if allowed","<strong>Don't strip or milk</strong> the tube. <strong>Don't clamp</strong> it without an order, except briefly to change the system or find a leak."]},
  {h:"When something goes wrong"},
- {table:{head:["Problem","First action"],rows:[["<strong>Tube comes off the box, or the box breaks</strong>","Put the end of the tube in <strong>sterile water</strong>, about 2 cm deep, and get a new system"],["<strong>Tube comes out of the client</strong>","Cover the site with a sterile occlusive dressing <strong>taped on 3 sides</strong>, stay, and call for the provider"],["<strong>Continuous bubbling in the water seal</strong>","Check the connections, working from the client to the box"],["<strong>Drainage stops suddenly</strong>","Look for kinks and clots, reposition the client, coil the tubing loosely on the bed"]]}},
+ {table:{head:["Problem","First action"],rows:[["<strong>Tube comes off the box, or the box breaks</strong>","Put the end of the tube in <strong>sterile water</strong>, about 2 cm deep, and get a new system"],["<strong>Tube comes out of the client</strong>","Seal the site right away with an <strong>occlusive dressing</strong> (Morton: petroleum gauze, then dry gauze, then occlusive tape), stay, and call for the provider. Watch for tension pneumothorax."],["<strong>Continuous bubbling in the water seal</strong>","Check the connections, working from the client to the box"],["<strong>Drainage stops suddenly</strong>","Look for kinks and clots, reposition the client, coil the tubing loosely on the bed"]]}},
  {h:"Before and after"},
  {table:{head:["Time","Care"],rows:[["<strong>Insertion</strong>","Signed consent, pain medicine, arm raised above the head, sterile field, chest X-ray after"],["<strong>Ready for removal</strong>","No air leak, little drainage, clear breath sounds, lung expanded on X-ray"],["<strong>Removal</strong>","Pain medicine about 30 minutes before. The client <strong>bears down or holds the breath</strong> as the tube comes out. Airtight petroleum dressing, then an X-ray. Watch for shortness of breath."]]}},
  {h:"The four questions"},
@@ -398,7 +399,7 @@ const LUNG_UNIT = { title:"ARDS &amp; Children's Lung Conditions", sub:"The stif
  {table:{head:["P/F ratio","ARDS"],rows:[["Above 300","Not ARDS range"],["201–300","Mild"],["101–200","Moderate"],["100 or less","Severe"]]}},
  {p:"<strong>Example:</strong> PaO₂ 72 on 60% oxygen. 72 ÷ 0.6 = <strong>120</strong>, moderate."},
  {h:"Interventions"},
- {list:["<strong>Find and treat the cause.</strong> Cultures, then antibiotics for infection.","Ventilator with <strong>low tidal volumes</strong> (about 4–6 mL/kg) and <strong>higher PEEP</strong>, keeping plateau pressure at 30 cm H₂O or less. A slightly high CO₂ may be allowed to protect the lungs, but not in clients with heart or brain problems. Watch for low BP and pneumothorax.","<strong>Prone position</strong> opens the back of the lungs. Use a team, protect the tube, eyes, and face, and pause feeding for the turn.","Careful fluids, sometimes diuretics. Check urine output.","Sedation, sometimes a paralytic. Corticosteroids may be ordered.","Early tube feeding. Too many carbohydrates make extra CO₂.","VAP bundle, clot and stress-ulcer prevention, skin care, and honest updates for the family","Severe cases that don't improve: rescue options such as inhaled nitric oxide or ECMO (blood oxygenated outside the body)"]},
+ {list:["<strong>Find and treat the cause.</strong> Cultures, then antibiotics for infection.","Ventilator with <strong>low tidal volumes</strong> (under 6 mL/kg of predicted weight, about 4–6) and <strong>higher PEEP</strong> (about 10–15 cm H₂O; above 20 is acceptable if needed), keeping plateau pressure at 30 cm H₂O or less. A slightly high CO₂ may be allowed to protect the lungs, but not in clients with heart or brain problems. Watch for low BP and pneumothorax.","<strong>Prone position</strong> opens the back of the lungs. Use a team, protect the tube, eyes, and face, and pause feeding for the turn.","Careful fluids, sometimes diuretics. Check urine output.","Sedation, sometimes a paralytic. Corticosteroids may be ordered.","Early tube feeding. Too many carbohydrates make extra CO₂.","VAP bundle, clot and stress-ulcer prevention, skin care, and honest updates for the family","Severe cases that don't improve: rescue options such as inhaled nitric oxide or ECMO (blood oxygenated outside the body)"]},
  {h:"The four questions"},
  four("Treating the cause early, PEEP, prone position, dry lungs","Large tidal volumes, extra fluid, untreated infection, aspiration","SpO₂ falling on 100% oxygen, or <strong>sudden</strong> one-sided silence on PEEP: pneumothorax","Trend the P/F ratio, assess every 1–2 hours, cluster care so oxygen demand stays low")
 ]},
@@ -580,7 +581,7 @@ Object.assign(QUIZ,{
 "ch-tube":[
  {stem:"Which finding in the water seal chamber needs action?",options:["Water moves up and down with breathing","A few bubbles when the client coughs","Continuous bubbling","Water at the 2 cm mark"],answer:2,why:"Continuous bubbling points to an air leak. Tidaling, a few bubbles with a pneumothorax, and a 2 cm level are expected."},
  {stem:"The client turns and the chest tube comes off the drainage system. What should the nurse do first?",options:["Clamp it and leave to get help","Put the end of the tube in sterile water","Cover the insertion site with gauze","Push the tube farther in"],answer:1,why:"Sterile water makes a temporary seal, so air can leave but not enter. Leaving a tube clamped can cause a tension pneumothorax. The site is still closed. Never push a tube in."},
- {stem:"A chest tube comes completely out of the client. What should the nurse do first?",options:["Cover the site with an occlusive dressing taped on 3 sides","Reinsert the tube","Put the tube in sterile water","Get a chest X-ray"],answer:0,why:"Cover the opening and leave one side free so trapped air can escape. Sterile water is for a tube that is still in the client. The provider replaces the tube. An X-ray comes later."},
+ {stem:"A chest tube comes completely out of the client. What should the nurse do first?",options:["Cover the site right away with an occlusive dressing","Reinsert the tube","Put the tube in sterile water","Get a chest X-ray"],answer:0,why:"Cover the opening and leave one side free so trapped air can escape. Sterile water is for a tube that is still in the client. The provider replaces the tube. An X-ray comes later."},
  {type:"matrix",stem:"Expected, or report now?",rows:["Gentle bubbling in a wet suction chamber","180 mL of bright red drainage in 1 hour","Tidaling","New crackling under the skin of the neck"],cols:["Expected","Report now"],correct:[0,1,0,1],why:"Gentle suction bubbling and tidaling show a working system. More than 100 mL an hour may be active bleeding. New crackling means air is leaking into the tissue."},
  {stem:"Tidaling has stopped on day 3. The client breathes easily and breath sounds are equal. What does this most likely mean?",options:["The lung has re-expanded","A tension pneumothorax","An air leak","The suction is too high"],answer:0,why:"With an easy breather and equal sounds, the lung has likely expanded. Still check for kinks. A tension pneumothorax causes distress. An air leak causes bubbling. Suction that is set too high shows as bubbling in the suction chamber; it doesn't stop tidaling."},
  {stem:"What should the nurse teach before the provider removes a chest tube?",options:["\"Breathe quickly while it comes out.\"","\"Take a breath, hold it, and bear down.\"","\"Cough hard as it comes out.\"","\"Lie flat on your stomach.\""],answer:1,why:"Bearing down raises pressure in the chest, so air isn't pulled in. Quick breaths or coughing can pull air in. Semi-Fowler's is the usual position."}
@@ -666,13 +667,13 @@ const QUICKREF = { title:"Quick Reference — High-Yield Numbers", sub:"Every nu
  {h:"ABGs"},
  {table:{head:["Item","Number"],rows:[["pH","<strong>7.35–7.45</strong>"],["PaCO₂","<strong>35–45</strong> mm Hg"],["HCO₃","<strong>22–26</strong> mEq/L"],["PaO₂","<strong>80–100</strong> mm Hg"],["Hypoxemia","Mild <strong>60–80</strong> · moderate <strong>40–60</strong> · severe <strong>below 40</strong>"]]}},
  {h:"Airway"},
- {table:{head:["Item","Number"],rows:[["Cuff pressure","<strong>20–30 cm H₂O</strong>"],["Suction pass","<strong>10 seconds</strong> or less"],["Trach ties","<strong>One finger</strong> fits under"],["Nasal cannula","1–6 L · 24–44%"],["Simple mask","5–8 L · 40–60%"],["Venturi mask","4–10 L · 24–55%"],["Nonrebreather","6–15 L · 60–100%"]]}}
+ {table:{head:["Item","Number"],rows:[["Cuff pressure","<strong>20–30 cm H₂O</strong> (Morton: 20–25 mm Hg)"],["Suction pass","<strong>10 seconds</strong> or less"],["Trach ties","<strong>1–2 fingers</strong> fit under"],["Nasal cannula","1–6 L · 21–44%"],["Simple mask","5–10 L · 40–60%"],["Venturi mask","4–15 L · 25–60%"],["Nonrebreather","10 L+ · 80–95%"],["High-flow cannula","Up to 40 L · 21–100%"]]}}
 ]},
 { id:"qr-vent-chest", title:"Ventilator, Chest &amp; Lung Numbers", kicker:"Settings, weaning, chest tubes, ARDS, and children", blocks:[
  {h:"Ventilator"},
  {table:{head:["Item","Number"],rows:[["Tidal volume","<strong>6–10 mL/kg</strong> · ARDS <strong>4–6 mL/kg</strong>"],["Plateau pressure in ARDS","<strong>30 cm H₂O</strong> or less"],["Head of bed","<strong>30–45°</strong>"],["Mouth care","Every <strong>2 hours</strong>"],["VAP starts","<strong>48 hours</strong> or more after intubation"],["Ready to extubate","Rate below <strong>24</strong> · SpO₂ above <strong>90%</strong> · PaCO₂ below <strong>45</strong>"],["Stop the breathing trial","Rate above <strong>35</strong> · SpO₂ below <strong>90%</strong>"]]}},
  {h:"Chest"},
- {table:{head:["Item","Number"],rows:[["Usual chest tube site","<strong>4th–5th</strong> intercostal space, side of the chest"],["Water seal","<strong>2 cm</strong>"],["Report drainage","Over <strong>100 mL/hour</strong>"],["Dressing for an open wound or a tube that came out","Taped on <strong>3 sides</strong>"],["Flail chest","<strong>3 or more</strong> ribs, each broken in <strong>2 or more</strong> places"]]}},
+ {table:{head:["Item","Number"],rows:[["Usual chest tube site","<strong>4th–5th</strong> intercostal space, side of the chest"],["Water seal","<strong>2 cm</strong>"],["Report drainage","Over <strong>100 mL/hour</strong> (Morton: over 200)"],["Dressing for a sucking chest wound","Taped on <strong>3 sides</strong>"],["Flail chest","<strong>3 or more</strong> ribs, each broken in <strong>2 or more</strong> places"]]}},
  {h:"ARDS"},
  {table:{head:["Item","Number"],rows:[["Starts","Within <strong>1 week</strong> of the cause"],["P/F ratio","Mild <strong>201–300</strong> · moderate <strong>101–200</strong> · severe <strong>100 or less</strong>"],["Proliferative stage","Days <strong>2–10</strong>"],["Fibrotic stage","After day <strong>10</strong>"]]}},
  {h:"Children"},
@@ -684,7 +685,7 @@ const CHARTS = { title:"Master Charts &amp; Acronyms", sub:"Side-by-side compari
  {table:{head:["Problem","Breath sounds","Telling cue","First-line care"],rows:[["<strong>Pneumothorax</strong>","Absent on one side","Hollow percussion","Oxygen, upright, chest tube"],["<strong>Tension pneumothorax</strong>","Absent on one side","Trachea shifted, low BP","Needle decompression"],["<strong>Hemothorax</strong>","Absent or faint at the base","Dull percussion, signs of blood loss","Chest tube, fluids, blood"],["<strong>Pleural effusion</strong>","Faint at the base","Dull; builds slowly","Thoracentesis"],["<strong>Flail chest</strong>","Faint where the ribs are broken","Paradoxical movement","Oxygen, pain control, PEEP if severe"],["<strong>ARDS</strong>","Clear at first, then crackles in both lungs","PaO₂ stays low on more oxygen","Ventilator with PEEP, prone"],["<strong>Pneumonia</strong>","Crackles over one area","Fever, thick sputum","Cultures, then antibiotics"],["<strong>Asthma</strong>","Wheezing","Tight chest","Albuterol"],["<strong>Epiglottitis</strong>","Stridor","Drooling, tripod","Calm, upright, airway team"],["<strong>Croup</strong>","Stridor","Barking cough","Corticosteroid, racemic epinephrine"],["<strong>Bronchiolitis</strong>","Wheezing, fine crackles","Infant with a runny nose","Suction, oxygen, fluids"]]}}
 ]},
 { id:"ch-first", title:"It Went Wrong: First Actions", kicker:"Lines, tubes, and alarms in one chart", blocks:[
- {table:{head:["What happened","Do first"],rows:[["<strong>Central line disconnects, sudden shortness of breath</strong>","Clamp, left side with head down, oxygen"],["<strong>Central line won't flush</strong>","Check clamps and kinks, reposition. Don't force it."],["<strong>High-pressure alarm</strong>","Client first, then kinks, biting, secretions"],["<strong>Low-pressure alarm</strong>","Client first, then find the leak and reconnect"],["<strong>Alarm you can't fix</strong>","Bag-valve mask with 100% oxygen"],["<strong>ET tube comes out</strong>","Open the airway, bag if needed, call for help"],["<strong>New trach comes out</strong>","Cover the stoma, oxygenate from above, rapid response"],["<strong>Chest tube off the box</strong>","End of the tube in sterile water"],["<strong>Chest tube out of the client</strong>","Occlusive dressing taped on 3 sides"],["<strong>Stridor after extubation</strong>","Stay, oxygen, call for help"],["<strong>Aspiration of tube feeding</strong>","Stop the feeding, suction"]]}}
+ {table:{head:["What happened","Do first"],rows:[["<strong>Central line disconnects, sudden shortness of breath</strong>","Clamp, left side with head down, oxygen"],["<strong>Central line won't flush</strong>","Check clamps and kinks, reposition. Don't force it."],["<strong>High-pressure alarm</strong>","Client first, then kinks, biting, secretions"],["<strong>Low-pressure alarm</strong>","Client first, then find the leak and reconnect"],["<strong>Alarm you can't fix</strong>","Bag-valve mask with 100% oxygen"],["<strong>ET tube comes out</strong>","Open the airway, bag if needed, call for help"],["<strong>New trach comes out</strong>","Cover the stoma, oxygenate from above, rapid response"],["<strong>Chest tube off the box</strong>","End of the tube in sterile water"],["<strong>Chest tube out of the client</strong>","Occlusive dressing right away (Morton: petroleum gauze)"],["<strong>Stridor after extubation</strong>","Stay, oxygen, call for help"],["<strong>Aspiration of tube feeding</strong>","Stop the feeding, suction"]]}}
 ]},
 { id:"ch-acronyms", title:"Acronyms &amp; Memory Tricks", kicker:"Short hooks for the big rules", blocks:[
  {table:{head:["Trick","Meaning"],rows:[["<strong>ROME</strong>","<strong>R</strong>espiratory <strong>O</strong>pposite, <strong>M</strong>etabolic <strong>E</strong>qual: which way pH and the other value move"],["<strong>DOPE</strong>","A ventilated client suddenly gets worse: <strong>D</strong>isplaced tube, <strong>O</strong>bstruction, <strong>P</strong>neumothorax, <strong>E</strong>quipment"],["<strong>ARDS</strong>","<strong>A</strong>ntibiotics and steroids, <strong>R</strong>espiratory support, <strong>D</strong>iuretics, <strong>S</strong>ituate (prone)"],["<strong>Yellow = yes</strong>","CO₂ detector: yellow means CO₂, so the tube is in the trachea. <strong>Purple = problem.</strong>"],["<strong>High = blocked, low = loose</strong>","Ventilator pressure alarms"],["<strong>Three D's</strong>","Epiglottitis: <strong>d</strong>rooling, <strong>d</strong>ysphagia, <strong>d</strong>istress"],["<strong>Dead space = blood is dead</strong>","Air gets in, but no blood arrives. Shunt is the opposite."],["<strong>Red out, blue back, purple pills</strong>","Trialysis ports: red leaves the body, blue returns, purple is for meds"],["<strong>Air rises, fluid sinks</strong>","High chest tube for air, low chest tube for blood or fluid"]]}}
@@ -792,7 +793,7 @@ const PREV = { id:"med-prev", title:"Medications From Previous Content &amp; NUR
 const D = [
  { id:"med-propofol", title:"Propofol (Diprivan)", kicker:"Sedative: fast on, fast off", rows:[
   "Sedation on the ventilator and for procedures. Continuous IV infusion, titrated to a sedation scale (often started around 5 mcg/kg/min). Per order and protocol",
-  "Onset about <strong>40 seconds</strong> · peak <strong>1–3 min</strong> · duration <strong>3–5 min</strong> after one dose. Wears off in minutes when the drip stops",
+  "Onset about <strong>40 seconds</strong> · peak <strong>1–3 min</strong> · duration <strong>3–5 min</strong> after one dose. Wears off in minutes when the drip stops. <em>Sources: FDA label (about 40 seconds; brain levels settle in 1–3 min); Karch: onset 30–60 seconds.</em>",
   "Enhances GABA, which slows the brain. Causes sedation and amnesia, <strong>no pain relief</strong>",
   "<strong>Low BP</strong>, slowed or stopped breathing, high triglycerides, pancreatitis, green urine (harmless). Propofol infusion syndrome with high doses for long periods",
   "Allergy to propofol; caution with <strong>egg or soy</strong> allergy (check your facility policy). Caution with low BP",
@@ -801,8 +802,8 @@ const D = [
   hook:"<strong>Fast on, fast off, no pain relief.</strong> Watch BP, change tubing every 12 hours.",
   check:["The nurse is hanging a new bag of propofol. Which action is correct?",["Use the old tubing for up to 48 hours","Change the tubing every 12 hours","Mix it with the client's antibiotic","Stop the opioid because propofol treats pain"],1,"Propofol is a fat emulsion that grows bacteria, so tubing is changed every 12 hours. It doesn't treat pain and isn't mixed with other drugs."] },
  { id:"med-dex", title:"Dexmedetomidine (Precedex)", kicker:"Sedative: calm but easy to wake", rows:[
-  "Light sedation on the ventilator, during weaning and extubation, and for agitation. Continuous IV infusion (often 0.2–0.7 mcg/kg/hour). Per order",
-  "Onset <strong>5–10 min</strong> · peak <strong>15–30 min</strong> · duration <strong>1–2 hours</strong>",
+  "Light sedation on the ventilator, during weaning and extubation, and for agitation. Loading dose 1 mcg/kg over 10 minutes, then a continuous infusion of 0.2–0.7 mcg/kg/hour on a pump (Karch, FDA label). The label says no longer than 24 hours. Per order",
+  "Onset <strong>5–10 min</strong> · peak <strong>15–30 min</strong> · duration <strong>1–2 hours</strong>. <em>Source: clinical drug references; the FDA label and Karch give no onset or peak.</em>",
   "Alpha-2 agonist: lowers the brain's alert signals. Calm without much effect on the drive to breathe",
   "<strong>Slow heart rate</strong>, <strong>low BP</strong>, dry mouth; high BP can happen with a fast loading dose",
   "Caution with heart block, slow heart rate, low BP, or low blood volume",
@@ -812,7 +813,7 @@ const D = [
   check:["A client on dexmedetomidine has a heart rate of 46. What does the nurse do first?",["Increase the rate","Assess the client and BP, then notify the provider","Give a sedative bolus","Document it as expected"],1,"A slow heart rate is the main adverse effect. Assess, check BP, and report it; the dose may need to be lowered."] },
  { id:"med-midazolam", title:"Midazolam (Versed)", kicker:"Benzodiazepine: sedation and amnesia", rows:[
   "Procedural sedation, agitation, seizures. IV in small doses (often 1–2.5 mg over 2 minutes), titrated; can be given as a drip. Per order",
-  "Onset <strong>1.5–5 min</strong> IV · peak <strong>3–5 min</strong> · duration <strong>2–6 hours</strong>; lasts longer in older adults and with liver disease",
+  "Onset <strong>3–5 min</strong> IV (about 1.5 min at anesthesia doses) · IM: onset <strong>15 min</strong>, peak 30–60 min · duration <strong>2–6 hours</strong>; lasts longer in older adults and with liver disease. <em>Sources: FDA label for onset; Karch's \"15 minutes\" is the IM time; duration from clinical references.</em>",
   "Enhances GABA: calming, sedation, amnesia",
   "<strong>Slowed breathing</strong> and apnea, low BP, confusion or agitation, especially in older adults",
   "Acute narrow-angle glaucoma; caution with opioids, alcohol, and lung disease",
@@ -822,7 +823,7 @@ const D = [
   check:["After midazolam and fentanyl for a procedure, the client's RR is 7 and SpO₂ 86%. What does the nurse do first?",["Give flumazenil","Stimulate the client and support breathing","Recheck in 15 minutes","Raise the IV rate"],1,"Airway and breathing come first: stimulate, open the airway, give oxygen, and bag if needed. Then reversal drugs are given as ordered."] },
  { id:"med-roc", title:"Rocuronium &amp; Vecuronium", kicker:"Nondepolarizing paralytics", rows:[
   "Intubation and keeping a client still on the ventilator (such as severe ARDS). IV by weight (rocuronium often 0.6–1.2 mg/kg for intubation), then bolus or drip. Per order",
-  "<strong>Rocuronium:</strong> onset 1–2 min · peak 1–3 min · duration 30–90 min. <strong>Vecuronium:</strong> onset 2.5–3 min · peak 3–5 min · duration 25–40 min, longer with kidney or liver disease",
+  "<strong>Rocuronium:</strong> onset about 1 min · peak under 3 min · duration about 30 min (15–85; longer with bigger doses). <strong>Vecuronium:</strong> onset 2.5–3 min · peak 3–5 min · duration 25–40 min, longer with kidney or liver disease. <em>Source: FDA labels.</em>",
   "Block acetylcholine at the muscle, so the muscles can't contract. <strong>No sedation and no pain relief</strong>",
   "Breathing stops; prolonged weakness after long use; low BP",
   "Allergy; never without a way to ventilate",
@@ -832,7 +833,7 @@ const D = [
   check:["A client on a vecuronium drip becomes disconnected from the ventilator. What does the nurse do?",["Wait for RT","Reconnect or bag the client immediately","Stop the vecuronium and wait","Check the train-of-four"],1,"A paralyzed client can't breathe at all. Reconnect or bag immediately."] },
  { id:"med-sux", title:"Succinylcholine", kicker:"Depolarizing paralytic: the fastest", rows:[
   "Rapid sequence intubation. One IV dose by weight (often 1–1.5 mg/kg). Per order",
-  "Onset <strong>30–60 seconds</strong> · peak <strong>about 1 min</strong> · duration <strong>4–6 min</strong>",
+  "Onset <strong>30–60 seconds</strong> · peak <strong>about 1 min</strong> · duration <strong>4–6 min</strong>. IM onset 2–3 min. <em>Source: FDA label.</em>",
   "Depolarizes the muscle: brief twitching (fasciculations), then paralysis",
   "<strong>High potassium</strong>, <strong>malignant hyperthermia</strong> (rigid jaw and muscles, rising CO₂ and temperature, fast heart rate), slow heart rate, muscle pain",
   "<strong>Burns, crush injuries, muscle disease</strong>, high potassium, or a personal or family history of malignant hyperthermia",
@@ -842,7 +843,7 @@ const D = [
   check:["Which client is the poorest choice for succinylcholine?",["A client in a car crash yesterday with large burns","A client with asthma","A client with a broken wrist","A client with pneumonia"],0,"Burns and crush injuries release potassium, and succinylcholine raises it further."] },
  { id:"med-racepi", title:"Racemic Epinephrine (nebulized)", kicker:"Upper airway: stridor", rows:[
   "Stridor from croup or swelling after extubation. Nebulized 2.25% solution (child often 0.05 mL/kg, max 0.5 mL) in saline. Per order",
-  "Onset <strong>1–5 min</strong> · peak <strong>about 30 min</strong> · duration <strong>1–3 hours</strong>",
+  "Onset <strong>1–5 min</strong> in class notes; croup references say improvement within <strong>10–30 min</strong> · peak <strong>about 30 min</strong> · duration <strong>about 2 hours</strong> (90–120 min). Watch 2–3 hours for rebound. <em>No FDA croup label; asked in the questions doc.</em>",
   "Alpha effect shrinks swollen airway tissue; beta effect opens the airways",
   "Fast heart rate, dysrhythmias, high BP, tremor, restlessness",
   "Caution with heart disease, high BP, thyroid disease, diabetes. In epiglottitis it never replaces securing the airway",
@@ -852,7 +853,7 @@ const D = [
   check:["A child with croup improves 20 minutes after racemic epinephrine. The parent asks to go home. What does the nurse say?",["\"You can go now.\"","\"We need to watch for a few hours because the swelling can come back.\"","\"We'll give an antibiotic first.\"","\"The child needs to be intubated.\""],1,"Its effect fades in 1–3 hours, and stridor can return, so the child is observed 2–4 hours."] },
  { id:"med-albuterol", title:"Albuterol", kicker:"Lower airway: wheezing", rows:[
   "Bronchospasm with wheezing (asthma, COPD, BPD). Inhaler (often 2 puffs every 4–6 hours as needed) or nebulizer (often 2.5 mg). Per order",
-  "Onset <strong>5–15 min</strong> · peak <strong>60–90 min</strong> · duration <strong>3–6 hours</strong> (inhaled)",
+  "Onset <strong>within 5 min</strong> · peak <strong>about 1 hour</strong> (30–60 min) · duration <strong>3–6 hours</strong> (nebulized). <em>Source: FDA label; Morton says 4–6 hours.</em>",
   "Short-acting beta-2 agonist: relaxes airway muscle",
   "<strong>Fast heart rate</strong>, tremor, nervousness, <strong>low potassium</strong>",
   "Allergy; caution with heart disease and dysrhythmias",
@@ -1102,9 +1103,302 @@ QUIZ["qr-labvalues"] = [
   add("ch-pneumo",[{p:"<strong>Which way the trachea moves:</strong> away from a tension pneumothorax (pressure pushes it), but toward a collapsed lung from atelectasis (the shrinking side pulls it)."}]);
   add("lg-ards",[
    {h:"Memory hook: the 8 P's of ARDS care"},
-   {list:["<strong>Protective</strong> ventilation: low tidal volume, PEEP","<strong>Peeing:</strong> diuretics and careful fluids (dry lungs work better)","<strong>Paralysis</strong> when the client fights the ventilator","<strong>Proning</strong>","<strong>Prednisone:</strong> corticosteroids started early","<strong>Prostacyclin</strong> or inhaled nitric oxide to open vessels in the ventilated lung","<strong>Pleural drainage</strong> when a large effusion collapses lung","<strong>Peripheral oxygenation:</strong> ECMO for the sickest"]},
+   {list:["<strong>Protective</strong> ventilation: low tidal volume, PEEP","<strong>Peeing:</strong> diuretics and careful fluids (dry lungs work better)","<strong>Paralysis</strong> when the client fights the ventilator","<strong>Proning</strong>","<strong>Prednisone:</strong> low-dose steroids may help; early high-dose steroids are not recommended","<strong>Prostacyclin</strong> or inhaled nitric oxide to open vessels in the ventilated lung","<strong>Pleural drainage</strong> when a large effusion collapses lung","<strong>Peripheral oxygenation:</strong> ECMO for the sickest"]},
    {p:"<strong>Pressure drips:</strong> norepinephrine raises BP but can tighten vessels already narrowed in the lungs. Dobutamine strengthens the heart but can drop BP. Watch BP and oxygenation closely with either. Late ARDS can add metabolic acidosis as organs fail."}]);
   add("lg-bpd",[{p:"<strong>Hormones and surfactant:</strong> insulin slows surfactant production, so babies of mothers with diabetes are at higher risk for RDS. Cortisol speeds it up, which is why the mother gets a steroid (betamethasone) before a preterm birth."}]);
+})();
+
+// ===================== Textbook pass (Dec 27, 2026): Morton 12e, Taylor's Clinical Nursing Skills 6e, Karch 9e, FDA labels =====================
+// Facts only, in our own words. Each added section is headed "From your textbook" so she can see what's new.
+(function(){
+  const all=[].concat(CVAD_UNIT.lessons, VENT_UNIT.lessons, CHEST_UNIT.lessons, LUNG_UNIT.lessons);
+  function L(id){ const l=all.find(x=>x.id===id); if(!l) throw new Error("no lesson "+id); return l; }
+  function add(id, blocks){ const l=L(id); const i=l.blocks.findIndex(b=>b.h==="The four questions"); l.blocks.splice(i<0?l.blocks.length:i,0,...blocks); }
+  const H = t => ({h:"From your textbook: "+t});
+
+  // ---------- ABGs ----------
+  add("gx-abg",[
+   H("more on oxygen and CO₂ numbers (Morton)"),
+   {list:[
+    "<strong>Acidemia vs. acidosis:</strong> acidemia is the blood pH itself (below 7.35). Acidosis is the process that makes acid. A client can have two processes at once (a <strong>mixed</strong> disorder), such as respiratory and metabolic acidosis together.",
+    "<strong>Compensation never overshoots.</strong> If the pH has crossed to the other side of 7.40, think of a second problem, not over-compensation.",
+    "<strong>Speed:</strong> the lungs start compensating within minutes (about 5–15). The kidneys take hours to about a day to start, and days for the full effect.",
+    "<strong>PaO₂ by age:</strong> 60–80 can be normal for adults aged 60–80. Below 60, oxygen falls fast because that's the steep part of the oxygen curve.",
+    "<strong>SaO₂:</strong> Morton lists a normal of about 93–99%. Your NUR 114 lessons use 95–100% (logged as a question for Professor K)."]},
+   {table:{head:["Tool","What it tells you","Watch out"],rows:[
+    ["<strong>Pulse oximetry</strong>","Oxygen saturation, beat by beat","Unreliable with cold hands or vasoconstrictor drips, IV dyes, shock or arrest, severe anemia, carbon monoxide, and methemoglobin. A normal reading can hide carbon monoxide poisoning."],
+    ["<strong>ETCO₂ (capnography)</strong>","CO₂ at the end of each breath","Usually runs 2–5 mm Hg below the PaCO₂. A sudden drop to near zero means no air is moving or the tube is out."],
+    ["<strong>SvO₂ / ScvO₂</strong>","How much oxygen is left in venous blood after the tissues take theirs","Normal about 60–80%. Low = tissues taking more (low cardiac output, low Hgb, fever, shivering); below 40% is profound shock. High can mean early sepsis or a wedged catheter."]]}}
+  ]);
+
+  // ---------- Airway & oxygen ----------
+  add("gx-airway",[
+   H("oxygen therapy (Morton)"),
+   {list:[
+    "Goal: a stable SaO₂, easier breathing, and less anxiety, using the <strong>least oxygen that works</strong>. Oxygen needs an order.",
+    "Reassess after every change: a slower breathing rate, easier pattern, higher SaO₂, and the client saying it's easier to breathe.",
+    "<strong>COPD:</strong> these clients may breathe on a low-oxygen drive. Too much oxygen can raise the PaCO₂ and cause CO₂ narcosis (confusion, headache, sleepiness, then slowed breathing). Use low flow, often a Venturi mask, aim for lower targets, and watch the ABG.",
+    "<strong>Ominous signs:</strong> answering in one-syllable words, or using accessory muscles (the client is tiring out). Low phosphorus weakens the diaphragm; low hemoglobin means less oxygen delivered.",
+    "Morton's breathing-rate cutoffs: <strong>tachypnea above 24, bradypnea below 10</strong>. Normal 12–20 is the same in all your sources."]},
+   {table:{head:["Oxygen complication","What to know"],rows:[
+    ["Absorption atelectasis","High FiO₂ washes out nitrogen, which normally holds alveoli open, so they collapse"],
+    ["CO₂ narcosis","COPD clients on too much oxygen"],
+    ["Oxygen toxicity","FiO₂ above 60% for more than 24 hours. Lower it as soon as the PaO₂ stays above 60."],
+    ["Skin and mucosa","Pressure sores at the ears, nose, lip, and neck; dry nose, nosebleeds. Pad, moisturize, and change humidifier sets at least every 72 hours."],
+    ["Fire","No smoking or open flame near oxygen"]]}},
+   H("positioning and clearing secretions (Morton)"),
+   {list:[
+    "<strong>Good lung down:</strong> with disease in one lung, lying on the healthy side improves oxygen. Exceptions: a <strong>lung abscess</strong> goes abscess side down so pus doesn't drain into the good lung; after a <strong>pneumonectomy</strong>, back or operative side.",
+    "<strong>Incentive spirometer:</strong> 10 slow deep breaths every hour while awake, then cough. Record the volumes to see progress.",
+    "<strong>Chest physiotherapy</strong> (percussion, vibration, postural drainage) is <strong>not</strong> used with high ICP, right after meals or during tube feeding, unstable vital signs, rib fractures or chest trauma, recent chest surgery, a pneumothorax, or bleeding problems. Turning every 2 hours is the fallback.",
+    "Get clients moving, even on the ventilator (chair, standing, walking), and check the Braden score."]},
+   H("oral and nasal airways (Morton)"),
+   {list:[
+    "<strong>Oral airway:</strong> never in a conscious client. It triggers gagging, vomiting, and aspiration.",
+    "<strong>Nasal airway (trumpet):</strong> measure from the tip of the nose to the earlobe, lubricate with water-soluble jelly, and expect it to be tolerated with an intact gag. Avoid with bleeding problems or a history of nosebleeds.",
+    "Neither airway prevents aspiration. Oral suction with a Yankauer (tonsil-tip) handles thick secretions best."]}
+  ]);
+
+  // ---------- ET tubes, trachs, suctioning ----------
+  add("gx-ett",[
+   H("intubation (Morton)"),
+   {list:[
+    "Adult tube size is usually <strong>8.0</strong> (smaller for small clients or a hard airway). One set of upperclassman notes says 7.5.",
+    "Before: suction working, bag-valve mask with oxygen, ETCO₂ detector, sedation and a paralytic. Preoxygenate with the bag.",
+    "If SaO₂ falls <strong>below 90%</strong> during an attempt, the attempt stops and the client is bagged. Low oxygen during intubation can cause a slow heart rate, low BP, and arrest.",
+    "The tip should sit <strong>2–3 cm above the carina</strong> on the chest X-ray. A tube that slips into the right mainstem collapses the left lung (uneven chest rise).",
+    "Retape every 1–2 days or when loose, with <strong>two people</strong>. Recheck the cm mark after. Move an oral tube side to side to protect the lips and tongue.",
+    "A client who keeps coughing may have a tube touching the carina. A ruptured cuff or a mucus plug usually means reintubation."]},
+   H("suctioning (Morton)"),
+   {list:[
+    "Suction pressure <strong>80–120 mm Hg</strong>",
+    "<strong>100% oxygen before</strong>: at least 2 minutes when using the ventilator, and about 30 seconds between passes",
+    "Insert without suction, pull back 1–2 cm, then suction intermittently while rotating out",
+    "ET tube: no more than <strong>10–15 seconds</strong> per pass. Trach: about 3–5 seconds, just past the end of the tube.",
+    "No routine saline: it doesn't thin secretions",
+    "Stop for a slow heart rate, a dysrhythmia, or a falling SaO₂",
+    "Never suction a child with <strong>epiglottitis or croup</strong> who has no artificial airway"]},
+   H("tracheostomy care (Morton)"),
+   {list:[
+    "First tie change waits 24–48 hours after placement; sutures stay 48 hours to a week",
+    "Ties fit <strong>one to two fingers</strong>; keep the tube midline",
+    "Site care at least every 8–12 hours with sterile technique in the hospital; change a disposable inner cannula daily",
+    "<strong>Out in the first 7 days:</strong> the client may need an ET tube if the trach can't be safely replaced. After the tract forms, replace it with the obturator.",
+    "<strong>Bright red bleeding</strong> can mean erosion into the innominate artery. The cuff can be overinflated to slow it while the team gets the client to surgery.",
+    "<strong>Speaking valves</strong> (Passy-Muir) need the cuff deflated, so aspiration risk goes up. Remove them for sleep.",
+    "<strong>Fenestrated trach:</strong> never inflate the cuff while the tube is capped. The client can't breathe."]}
+  ]);
+
+  // ---------- Ventilator ----------
+  add("gx-vent",[
+   H("PEEP, FiO₂, and alarms (Morton)"),
+   {list:[
+    "<strong>PEEP</strong> 2–5 cm H₂O is routine. It's raised 2–5 at a time when FiO₂ is above 50%. At 10–15 or more, barotrauma becomes a risk. Don't break the circuit on high PEEP: use in-line suction, or a bag with a PEEP valve.",
+    "<strong>FiO₂:</strong> keep SaO₂ above 90% (about PaO₂ above 60) and FiO₂ at 60% or less when possible.",
+    "<strong>Lung protection:</strong> plateau pressure below 30 cm H₂O. Big tidal volumes injure the lung (volutrauma).",
+    "<strong>COPD on the ventilator:</strong> bring the PaCO₂ back to the client's own baseline, not to normal. Dropping it fast can cause seizures.",
+    "When bagging, give time to breathe out fully; air trapping (auto-PEEP) can drop the BP.",
+    "<strong>Sensitivity:</strong> set too stiff, the client works harder to trigger a breath.",
+    "Ventilator checks every 2–4 hours. If the ventilator may be failing, one person bags while the other finds the problem.",
+    "Water in the tubing goes into a container, never back into the humidifier."]},
+   {table:{head:["Mode (Morton)","Key point"],rows:[
+    ["Pressure control / inverse ratio","For stiff ARDS lungs. Needs sedation and usually a paralytic."],
+    ["APRV","Long high-pressure time with brief releases; the client breathes throughout, so less sedation"],
+    ["CPAP","PEEP while breathing on their own; also used for sleep apnea and weaning"],
+    ["BiPAP","Two pressures by mask. Avoid with thick secretions or a weak cough. A full face mask raises aspiration and CO₂-rebreathing risk; watch for stomach swelling."]]}},
+   {p:"<strong>Respiratory failure</strong> (Morton): PaO₂ below 60 (hypoxemic), or PaO₂ below 60 with PaCO₂ above 55 (hypercapnic). Sky's notes use pH 7.25 or lower with PaCO₂ above 50."}
+  ]);
+
+  add("gx-ventcare",[
+   H("VAP and complications (Morton)"),
+   {list:[
+    "<strong>VAP:</strong> on the ventilator at least 48 hours, plus a new infiltrate on X-ray, temperature above 38°C (100.4°F), a high WBC, and two of these: new purulent sputum, new cough or shortness of breath, bronchial breath sounds, worse gas exchange.",
+    "Prevention: tubes go in the <strong>mouth, not the nose</strong>, if they'll stay more than 3 days (nasal tubes cause sinusitis). A subglottic-suction ET tube helps long-term clients.",
+    "Antacids and H2 blockers lower stomach acid and can raise VAP risk, but Morton's bundle still includes stress-ulcer prevention, clot prevention, out of bed, oral care, and head of bed 30–45°.",
+    "Oral care: brush teeth at least every 8 hours (often three times a day), clean the mouth every 2 hours, chlorhexidine rinse per protocol, water-based moisturizer.",
+    "<strong>Low BP when the ventilator starts</strong> comes from positive pressure cutting venous return (plus the intubation drugs). Fluids usually fix it; sometimes vasopressors.",
+    "Positive pressure triggers ADH and the renin system, so the client holds fluid and swells.",
+    "<strong>Femoral line:</strong> raise the head of the bed to 15–20°, then tilt the whole bed (reverse Trendelenburg) to reach about 30°.",
+    "Calcium, magnesium, and phosphorus keep the diaphragm strong for weaning; check them daily.",
+    "Eye care for sedated or paralyzed clients: lubricant about every 4 hours and a cover."]}
+  ]);
+
+  add("gx-wean",[
+   H("weaning by the book (Morton)"),
+   {list:[
+    "Every day: a <strong>spontaneous breathing trial</strong> paired with the sedation break, on pressure support and PEEP of 5 or less, for 30–120 minutes",
+    "Ready when: the cause is improving, SaO₂ above 90% on FiO₂ 40% or less and PEEP 5 or less, stable BP and heart, temperature 36–39°C, hematocrit above 25%, normal electrolytes, pain and anxiety controlled, and <strong>no paralytic still in effect</strong>",
+    "Stop the trial for: rate above 35, SaO₂ below 90%, tidal volume 5 mL/kg or less, heart rate changing more than 20% from baseline, systolic BP above 180 or below 90, labored breathing, sweating, or anxiety",
+    "After a failed trial, rest the client on full support (rate below 20) and try again in 24 hours. Rest settings at night help tired muscles recover.",
+    "Success = breathing without the ventilator for at least 24 hours"]},
+   H("extubation by the book (Morton)"),
+   {list:[
+    "Awake, follows commands, strong cough and gag, and passes the <strong>cuff-leak test</strong> (air moves around the tube with the cuff down). No leak suggests swelling and stridor after the tube comes out.",
+    "Someone who can reintubate must be available",
+    "Suction the tube and mouth, loosen the tape, deflate the cuff, and pull the tube as the client coughs. Suction the mouth, then humidified oxygen right away.",
+    "Stridor afterward: inhaled <strong>racemic epinephrine</strong>, sometimes IV steroids; reintubation if those fail"]}
+  ]);
+
+  // ---------- Chest ----------
+  add("ch-pneumo",[
+   H("pneumothorax and hemothorax (Morton)"),
+   {list:[
+    "Under 20% with no symptoms: watch. Over 20%: chest tube to water seal; add 15–20 cm H₂O suction if it hasn't resolved in 12–24 hours. <strong>Oxygen</strong> helps the trapped air absorb faster.",
+    "<strong>Tension:</strong> the early sign is low oxygen and apprehension. Late: heart rate above 140 with cyanosis, low BP, or pulseless electrical activity. On the ventilator, peak pressures jump. Neck veins bulge unless the client has lost a lot of blood.",
+    "<strong>Needle decompression:</strong> a large-bore (14–18 gauge) needle in the front of the chest, 2nd intercostal space (the trauma chapter allows the 2nd–4th), then a chest tube. It worked if oxygen improves, the heart rate falls, and BP rises.",
+    "<strong>Massive hemothorax</strong> = 1.5–4 L of blood. Two large-bore IVs, treat shock, and expect surgery (thoracotomy). A chest tube can release the pressure that's slowing the bleeding, which is why these clients go to the OR.",
+    "A persistent air leak with a pneumothorax suggests an airway (tracheobronchial) injury.",
+    "Chest trauma killers checked in the primary survey: airway obstruction, tension pneumothorax, cardiac tamponade, open pneumothorax, massive hemothorax, flail chest."]}
+  ]);
+
+  add("ch-flail",[
+   H("rib fractures, contusions (Morton)"),
+   {list:[
+    "Flail chest can be hidden at first because the muscles splint the loose segment. It shows when the client tires. Push for early epidural or local anesthetic pain control.",
+    "<strong>Ribs 1–2</strong> broken = very high-energy trauma; check the aorta and spine. <strong>Ribs 4–10</strong> are broken most often and usually have lung injury underneath. <strong>Ribs 8–12</strong> can mean liver or spleen injury.",
+    "<strong>Pulmonary contusion</strong> is the most common lung injury. The X-ray may look normal at first; it should improve within 72 hours. Keep fluids at a normal balance rather than restricting them. In a severe one-sided bruise, position the injured side up.",
+    "<strong>Cardiac contusion:</strong> any dysrhythmia after chest trauma counts as a bruised heart until proven otherwise. 12-lead ECG, troponin, and at least 24 hours on the monitor."]}
+  ]);
+
+  add("ch-tube",[
+   H("chest drainage details (Morton)"),
+   {list:[
+    "Tube size: 20–36 Fr for blood or thick fluid, 16–20 Fr for air. Sites: air at the 2nd intercostal space midclavicular; fluid at the 4th–5th (trauma chapter) or 5th–6th (respiratory chapter), midaxillary.",
+    "Water seal filled to 2 cm. Wet suction usually set at −20 cm H₂O by the water column, not the wall dial; check the level every 8 hours and add sterile water. Dry suction is set with a dial (−10 to −40); the bellows shows it's working.",
+    "Check drainage every 2 hours at first; mark the level. A sudden increase = bleeding; a sudden stop = blockage.",
+    "Clamp only for a moment: to find a leak or to change the unit. Use padded clamps. Never raise the box above the chest.",
+    "Semi-Fowler's, turn every 2 hours, splint with a pillow, cough, deep breathe, walk; pain medicine first",
+    "<strong>Ready to come out:</strong> about 1 day after the air leak stops, drainage under 50–100 mL a day, usually 12–24 hours on water seal first",
+    "<strong>Removal:</strong> Fowler's or semi-Fowler's, pain medicine first, the tube comes out in one quick pull at the end of a breath out with the Valsalva maneuver, then an airtight dressing and a chest X-ray a few hours later",
+    "Transport: box below the chest, secured, and portable suction if the order requires suction"]}
+  ]);
+
+  add("ch-thora",[
+   H("thoracentesis (Morton)"),
+   {list:[
+    "Local anesthetic only, no sedation. Position upright with arms and shoulders raised, or arms resting on a table.",
+    "No coughing, moving, or deep breathing during the procedure",
+    "Complications include pain, pneumothorax, bleeding, and swelling of the lung if too much comes off too fast",
+    "On a chest X-ray, blunted costophrenic angles suggest a pleural effusion"]}
+  ]);
+
+  // ---------- ARDS ----------
+  add("lg-ards",[
+   H("ARDS details (Morton)"),
+   {list:[
+    "<strong>SIRS</strong> is two or more of: temperature above 38°C or below 36°C, heart rate above 90, breathing rate above 20 or PaCO₂ below 32, WBC above 12,000 or below 4,000 or more than 10% bands.",
+    "<strong>TRALI:</strong> sudden breathing trouble within 1–2 hours of a transfusion. Stop the blood, notify the blood bank, and give no more products from that donor.",
+    "P/F above 300 is normal. Below 200 means a large shunt (15–20%); 100 or less means more than 20%.",
+    "<strong>Targets:</strong> PaO₂ 55–80 or SaO₂ 88–95%. Lower FiO₂ below 65% as soon as possible.",
+    "<strong>Permissive hypercapnia:</strong> PaCO₂ 55–60 with pH 7.25–7.35 is allowed if it rises slowly. Not for clients with heart or brain problems.",
+    "Fluids: conservative, with diuretics; urine output above 0.5 mL/kg/hour. Transfusion threshold about Hgb 8.",
+    "<strong>Prone positioning</strong> improves survival (about 13%). Risks: accidental extubation, lost lines, facial swelling, pressure injuries, and harder CPR.",
+    "No antibiotics \"just in case\": only for a proven infection. No early high-dose steroids. Inhaled nitric oxide only for low oxygen that nothing else fixes. A paralytic always comes with sedation and a nerve stimulator.",
+    "Tube feeding within 24 hours (35–45 kcal/kg/day); avoid high-carbohydrate formulas because they make extra CO₂. Clot prevention within 48 hours.",
+    "Older adults have higher mortality and more infections, kidney failure, and skin breakdown."]}
+  ]);
+
+  add("lg-epi",[{p:"<strong>From your textbook (Morton):</strong> never suction a child with epiglottitis or croup who doesn't have an artificial airway. It can close the airway."}]);
+
+  // ---------- Central lines ----------
+  add("cvad-basics",[
+   H("choosing a device (Taylor's Skills)"),
+   {list:[
+    "A central line is considered when IV therapy will last <strong>more than 15 days</strong>. Use the fewest lumens the client needs.",
+    "The tip sits in the lower third of the superior vena cava, near the right atrium. Every new central line needs X-ray confirmation before use.",
+    "Ultrasound guidance during insertion improves success and cuts complications."]},
+   {table:{head:["Device","How long","Key fact"],rows:[
+    ["Nontunneled","Under 14 days","Jugular, subclavian, or femoral; unstable clients; femoral avoided in adults"],
+    ["PICC","6 weeks to 6 months (up to a year or more)","Basilic, <strong>brachial (preferred)</strong>, or cephalic vein above the elbow; a specially trained RN can place it"],
+    ["Tunneled","Long term","3–6 inches under the skin; sutures out at 7–14 days; <strong>no dressing needed once the exit site heals</strong>"],
+    ["Implanted port","Long term","Lowest infection rate; noncoring needle; surgery to remove"]]}}
+  ]);
+
+  add("cvad-nontunneled",[
+   H("CVP (Morton)"),
+   {list:[
+    "<strong>Normal CVP is less than 8 mm Hg</strong> (a sepsis fluid goal of 8–12 is a different thing).",
+    "Low: low volume (bleeding, vomiting, diarrhea, diuretics) or dilated vessels (sepsis, vasodilator drugs). High: right heart failure or the ventilator; volume overload alone rarely does it.",
+    "Read CVP with the rest of the picture. High CVP + crackles + low urine output points to left heart failure. Bulging neck veins with clear lungs on a ventilator may be the ventilator's pressure.",
+    "<strong>Accurate reading:</strong> level the transducer to the <strong>phlebostatic axis</strong> (4th intercostal space, halfway between the front and back of the chest) and zero it to air. Each inch off changes the number by about 2 mm Hg: transducer too high reads falsely low, too low reads falsely high.",
+    "Head of bed anywhere from flat to 60° with the client on the back; relevel after a position change and wait 5–15 minutes. Read at the <strong>end of exhalation</strong>.",
+    "Pressure bag at 300 mm Hg. Square-wave test every shift and after the system is opened: 1.5–2 quick bounces is right. Overdamped reads systolic falsely low; underdamped reads systolic falsely high."]}
+  ]);
+
+  add("cvad-longterm",[{p:"<strong>From your textbook (Taylor's Skills):</strong> a healed tunneled catheter exit site doesn't need a dressing. A port has the lowest infection rate of all the devices and needs no care beyond flushing when it isn't accessed."}]);
+
+  add("cvad-infection",[
+   H("site care and tubing (Taylor's Skills)"),
+   {list:[
+    "Clean the skin with chlorhexidine in alcohol (more than 0.5%). Use it with caution in babies under 14 days old.",
+    "Hub scrub with friction, then let it <strong>dry</strong>: 5 seconds for alcohol, 20 seconds for chlorhexidine-alcohol, more than 6 minutes for povidone-iodine. Taylor's gives 5–15 seconds for the scrub; 15 seconds covers every product.",
+    "Disinfection caps: a new one each time; never put one back on",
+    "Transparent dressing at least every 7 days; gauze at least every 2 days; either one right away if damp, loose, soiled, lifting, or bloody. Gauze while the site oozes or the client sweats heavily.",
+    "No antibiotic ointment on the site (dialysis catheters are the exception). Never submerge the line; showering is fine with a waterproof cover.",
+    "Before each use: flush with saline and check for a blood return. Flush after. Lock a central line with heparin 10 units/mL or saline, depending on the device.",
+    "Antiseptic-coated catheters and daily 2% chlorhexidine baths are options for high-risk ICU clients."]},
+   {table:{head:["Tubing or part","Change it"],rows:[
+    ["Continuous fluids","No more often than every 96 hours, at least every 7 days"],
+    ["Intermittent sets","Every 24 hours"],
+    ["TPN","Every 24 hours or with each new bag"],
+    ["Lipids","Every 12 hours or with each new container"],
+    ["Blood","After each unit or 4 hours"],
+    ["Needleless connectors","No more often than every 96 hours, and before drawing a blood culture from the line"]]}}
+  ]);
+
+  add("cvad-emergencies",[
+   H("clots and air (Morton, Taylor's Skills)"),
+   {list:[
+    "<strong>Air embolism:</strong> sudden low BP is often the first sign. Symptoms start at about 10–20 mL of air. Luer-Lok connections prevent most cases.",
+    "<strong>Large clot:</strong> no waveform, won't flush or draw back, arm swelling, neck pain, bulging neck veins. Never flush it into the client. Aspirate if policy allows, follow the clot-dissolving protocol, and report it.",
+    "A line or catheter that has slipped out is never pushed back in."]}
+  ]);
+
+  // ---------- New lesson: peripheral IVs & IV complications (Advanced IV therapy) ----------
+  const PIV = { id:"cvad-piv", title:"Peripheral IVs &amp; IV Complications", kicker:"Advanced IV therapy: picking the site, spotting trouble, changing tubing", blocks:[
+   {hook:"<strong>First-line priority:</strong> a cool, pale, swollen site = infiltration. Stop the infusion and remove the catheter. Warm, red, and tender along the vein = phlebitis."},
+   {h:"Choosing the site (Taylor's Skills)"},
+   {list:[
+    "<strong>Forearm first</strong>, on the <strong>nondominant</strong> arm",
+    "Avoid areas that bend, the inside of the wrist, and the cephalic vein at the wrist (nerve damage). Save the <strong>antecubital</strong> veins; that keeps the option of a PICC.",
+    "Hand veins only for short-term therapy",
+    "<strong>No leg veins in adults</strong> except in an emergency; remove as soon as possible",
+    "Never in an arm on the side of a mastectomy with lymph node removal, an arm with a dialysis fistula or catheter, or a limb with a burn, infection, or injury",
+    "Skip veins that are bruised, hard, already infiltrated, or below a previous IV site",
+    "Children: hand, forearm, or foot if not yet walking. Scalp veins are the last resort."]},
+   {h:"Fluids and catheters"},
+   {list:[
+    "Irritating or vesicant drugs shouldn't run continuously through a short peripheral IV. That's when to ask about central access.",
+    "Blood: 20–24 gauge for adults by vein size, 18–20 gauge when it must go fast (Taylor's). Older references say 18–20 for all adults.",
+    "<strong>Two attempts maximum per nurse</strong>, then a more skilled colleague or the IV team. Ultrasound or a vein finder helps with hard sticks.",
+    "Numbing is recommended for all ages. For children: swaddling, a pacifier, bubbles, distraction.",
+    "Use a securement device. A dislodged catheter is never pushed back in."]},
+   {h:"Complications"},
+   {table:{head:["Problem","Looks like","Do"],rows:[
+    ["<strong>Infiltration</strong> (non-vesicant leaks)","Cool, pale, swollen, painful; flow slows","Stop, remove, restart elsewhere. Check the site often."],
+    ["<strong>Extravasation</strong> (vesicant leaks)","Same, plus tissue damage risk","Stop and follow the extravasation protocol"],
+    ["<strong>Phlebitis</strong>","Warm, red, tender, slight swelling along the vein","Stop, remove, warm compress, use another vein; grade it on the phlebitis scale"],
+    ["<strong>Clot</strong>","Like phlebitis; flow may stop","Stop, warm compress per policy, restart elsewhere. <strong>Don't rub or massage.</strong>"],
+    ["<strong>Infection</strong>","Redness, swelling, drainage (pus); fever, chills","Notify now, culture per policy"],
+    ["<strong>Fluid overload</strong>","Bulging neck veins, high BP, short of breath","Slow the rate, notify, vital signs"],
+    ["<strong>Speed shock</strong>","Pounding headache, fast pulse, faint, chills","Check the rate; use a pump"],
+    ["<strong>Air embolism</strong>","Short of breath, fast heart, cyanosis, low BP, confusion","Clamp, left side with head down, call for help, oxygen"]]}},
+   {table:{head:["Phlebitis grade","Signs"],rows:[["0","None"],["1","Redness, with or without pain"],["2","Pain with redness and/or swelling"],["3","Grade 2 plus a red streak and a palpable cord"],["4","Grade 3 with a cord longer than 1 inch, plus pus"]]}},
+   {h:"Capping and flushing"},
+   {list:["Flush with preservative-free saline and check for a blood return before each use; flush after","Peripheral IVs are locked with saline","Tubing schedule: continuous every 96 hours to 7 days, intermittent every 24 hours, TPN every 24 hours, lipids every 12 hours, blood every unit or 4 hours"]},
+   {h:"The four questions"},
+   four("Forearm site, securement device, the right gauge, a pump for timed fluids","Bending joints, small fragile veins, irritating drugs through a short IV, repeated sticks","Air embolism, fluid overload, a spreading infection, or an infiltrated vesicant","Check the site often (every hour for infusions), compare both arms, stop at the first sign of trouble, chart what you see")
+  ]};
+  PIV.check={stem:"An IV site is cool, pale, and puffy, and the infusion has slowed. What does the nurse do first?",options:["Apply a warm compress and continue","Stop the infusion","Raise the bag","Flush the catheter"],answer:1,why:"These are signs of infiltration. Stop the fluid first, then remove the catheter and restart elsewhere."};
+  CVAD_UNIT.lessons.push(PIV);
+  QUIZ["cvad-piv"]=[
+   {stem:"Which site is best for a short peripheral IV in a right-handed adult?",options:["Right antecubital vein","Left forearm vein","Left hand vein for a 5-day infusion","Right foot vein"],answer:1,why:"The forearm on the nondominant arm lasts longest and lets the client use the dominant hand. The antecubital bends and should be saved for a PICC; hand veins are for short therapy; adult leg and foot veins are for emergencies."},
+   {type:"sata",stem:"Which arms should not be used for a peripheral IV? Select all that apply.",options:["Arm with a dialysis fistula","Arm on the side of a mastectomy with node removal","Arm with a healing burn","Nondominant forearm with good veins","Arm where an IV just infiltrated, below that site"],answers:[0,1,2,4],why:"A fistula, a mastectomy with node removal, a burn, and a site below a recent infiltration are all off limits. A healthy nondominant forearm is the preferred site."},
+   {stem:"A nurse has missed an IV start twice. What is the best next step?",options:["Try a third time in the other arm","Ask a more experienced colleague or the IV team","Insert a smaller catheter in the hand","Ask the provider for a central line"],answer:1,why:"Each nurse makes no more than two attempts. More sticks cause pain, delay treatment, and use up veins."},
+   {stem:"The vein above an IV is red, warm, and tender, with a palpable cord about 2 inches long and pus at the site. What grade of phlebitis is this?",options:["1","2","3","4"],answer:3,why:"A cord longer than 1 inch with purulent drainage is grade 4."},
+   {stem:"A client receiving IV fluids develops bulging neck veins, a BP of 168/94, and shortness of breath. What should the nurse do first?",options:["Remove the IV","Slow the infusion","Apply a warm compress","Increase the rate to flush the line"],answer:1,why:"These are signs of fluid overload. Slow the rate, then notify the provider and monitor vital signs."},
+   {stem:"How often is a continuous IV fluid administration set (not blood, TPN, or lipids) changed?",options:["Every 12 hours","Every 24 hours","No more often than every 96 hours, at least every 7 days","Only when the IV site changes"],answer:2,why:"Continuous sets last 96 hours to 7 days. Intermittent sets and TPN tubing are changed every 24 hours; lipids every 12."}
+  ];
 })();
 
 // ===================== SECTION ORDER — one section per exemplar, same layout as NUR 114 Module 5 =====================
@@ -1126,10 +1420,10 @@ const GUIDES_UNIT = { title:"Worksheets &amp; Guides", sub:"Quick-reference guid
 { id:"guide-o2", title:"Guide: Oxygen Delivery by the Liter", kicker:"From room air to the nonrebreather", blocks:[
  {table:{head:["Device","Flow","About how much O₂","Remember"],rows:[
   ["Room air","—","21%",""],
-  ["<strong>Nasal cannula</strong>","1 L · 2 L · 3 L · 4 L · 5 L · 6 L","24% · 28% · 32% · 36% · 40% · 44%","About 4% more per liter. Over 6 L adds little and dries the nose. Humidify above 4 L."],
-  ["<strong>Simple mask</strong>","5–8 L/min","40–60%","Never below 5 L, or the client rebreathes CO₂"],
-  ["<strong>Venturi mask</strong>","4–10 L/min (set by the adapter)","24–55%","Most exact FiO₂; good for COPD"],
-  ["<strong>Nonrebreather</strong>","6–15 L/min","60–100%","Highest without a tube. Keep the bag from collapsing when the client breathes in."],
+  ["<strong>Nasal cannula</strong>","1 L · 2 L · 3 L · 4 L · 5 L · 6 L","21–25% · 25–28% · 28–32% · 32–36% · 36–40% · 40–44% (Morton)","About 4% more per liter. Over 6 L adds little and dries the nose. Humidify above 4 L."],
+  ["<strong>Simple mask</strong>","5–10 L/min","40–60% (5–6 L ≈ 40%, 6–7 L ≈ 50%, 7–10 L ≈ 60%)","Never below 5 L, or the client rebreathes CO₂"],
+  ["<strong>Venturi mask</strong>","4–15 L/min (set by the adapter)","25–60%","Most exact FiO₂; good for COPD"],
+  ["<strong>Nonrebreather</strong>","10 L/min or more","80–95%","Highest without a tube. Snug fit; keep the bag from collapsing when the client breathes in."],["<strong>High-flow nasal cannula</strong>","Up to 40 L/min","21–100%","Heated and fully humidified. Watch SpO₂ closely for 30–60 minutes after switching."],["<strong>Face tent</strong>","Up to 10 L/min","21–50%","Humidity without a closed mask"],
   ["<strong>Trach collar</strong>","About 10 L/min","21–70%","Always humidified"]]}},
  {hook:"Sources give slightly different numbers. Learn the order from least to most oxygen, which device is most exact (Venturi), and which gives the most without a tube (nonrebreather)."},
  {list:["Use the lowest FiO₂ that keeps SpO₂ above 90%. Too much oxygen for too long can injure the lungs.","Chronic CO₂ retainers: give oxygen carefully and watch for drowsiness, but never withhold it from a hypoxic client."]}
@@ -1152,7 +1446,7 @@ const GUIDES_UNIT = { title:"Worksheets &amp; Guides", sub:"Quick-reference guid
   ["Pneumothorax or tube in the right main bronchus → assess, notify",""]]}},
  {hook:"Look at the client first. If you can't fix it fast, take the client off the vent and bag with 100% oxygen while someone calls RT."},
  {h:"Every check"},
- {list:["HOB 30–45° · mouth care every 2 hours · cuff 20–30 cm H₂O","cm mark at the teeth matches the last check","Bag-valve mask and suction at the bedside","Alarms on; sedation and pain relief adequate"]}
+ {list:["HOB 30–45° · mouth care every 2 hours · cuff 20–30 cm H₂O (Morton: 20–25 mm Hg)","cm mark at the teeth matches the last check","Bag-valve mask and suction at the bedside","Alarms on; sedation and pain relief adequate"]}
 ]},
 { id:"guide-sounds", title:"Guide: Lung Sounds &amp; Breathing Patterns", kicker:"What you hear and what it means", blocks:[
  {table:{head:["Sound","Sounds like","Where or when","Think"],rows:[
@@ -1247,7 +1541,7 @@ check:{stem:"A 6-year-old needs intubation. About what size uncuffed tube is exp
 ws.splice(at, 0, ...add);
 // IV gauge for blood: add to the transfusion guide
 const tx = ws.find(l=>l.id==="guide-transfusion");
-if(tx) tx.blocks.splice(1,0,{p:"<strong>IV size:</strong> an 18–20 gauge for adults is typical (larger, such as 14–16, for fast replacement in trauma). Smaller gauges such as 22–24 are used for children and fragile veins when needed."});
+if(tx) tx.blocks.splice(1,0,{h:"From Taylor's Skills: safe transfusion"},{list:["Two trained people check the order, consent, client ID (two identifiers), blood type and Rh, unit number, and expiration at the bedside","Baseline vital signs within 30 minutes before; again 15 minutes after starting, at the end, and 1 hour after","Start slowly and stay: most serious reactions show up in the first 50 mL","Normal saline only in the line. No meds or other fluids through the blood tubing. Use a blood filter and a pump labeled for blood.","Finish each unit within 4 hours; check for a reaction at least every 30 minutes","Watch for delayed fever or lung reactions for 4–6 hours afterward"]},{table:{head:["Reaction","Cues","Do"],rows:[["Allergic","Hives, itching; anaphylaxis","Stop, keep the vein open with saline, notify, antihistamine as ordered"],["Febrile","Fever, chills, headache","Stop, saline, notify, treat symptoms"],["Hemolytic","Starts fast: flushing, fever, chills, low back pain, shock","Stop, saline, notify now, send the bag and tubing to the lab, blood and first urine samples, treat shock"],["Circulatory overload","Short of breath, dry cough, crackles","Slow or stop, sit upright with feet down, notify"],["Bacterial","Fever, flushed dry skin, belly pain","Stop, blood cultures, return the bag, antibiotics as ordered"]]}},{p:"<strong>IV size:</strong> Taylor's Skills (your textbook) uses 20–24 gauge for adults, chosen by vein size; 18–20 gauge when blood must go in fast; 22–24 gauge for infants and children. Older references, including Tribe RN, teach 18–20 for adults, so ask which he tests."});
 Object.assign(QUIZ,{
 "guide-vent-modes":[
  {stem:"A client on volume assist-control has a peak pressure that keeps rising. Why is the nurse watching pressure in this mode?",options:["The machine sets the pressure","The machine sets the tidal volume, so pressure is what changes when the lungs stiffen or the airway blocks","Pressure doesn't matter in AC","The client controls the volume"],answer:1,why:"In a volume mode, the breath size is fixed, so stiff lungs or secretions show up as higher pressures. In pressure modes the pressure is fixed and the volume changes instead. The client doesn't set the volume in AC."},
@@ -5012,7 +5306,7 @@ const ABG_114 = _R114.abg;
 })();
 
 // GENERATED by tools/build_toolkit_211.js — where each NUR 211 lesson lives, for links between pages
-const XLINK = {"u1-objectives":"NUR211_Module1.html#u1-objectives","u1-tips":"NUR211_Module1.html#u1-tips","em-abc":"NUR211_Module1.html#em-abc","em-survey":"NUR211_Module1.html#em-survey","ws-lungs":"NUR211_Module1.html#ws-lungs","submersion":"NUR211_Module1.html#submersion","burns-special":"NUR211_Module1.html#burns-special","anaph":"NUR211_Module1.html#anaph","shock-hypo":"NUR211_Module1.html#shock-hypo","shock-types":"NUR211_Module1.html#shock-types","ws-acls-arrest":"NUR211_Module1.html#ws-acls-arrest","ws-code-paths":"NUR211_Module1.html#ws-code-paths","ws-acls-brady":"NUR211_Module1.html#ws-acls-brady","ws-acls-tachy":"NUR211_Module1.html#ws-acls-tachy","m4-pe":"NUR211_Module1.html#m4-pe","m4-meds-anticoag":"NUR211_Module1.html#m4-meds-anticoag","mh-therapeutic-comm":"NUR211_Module1.html#mh-therapeutic-comm","gx-abg":"NUR211_Module1.html#gx-abg","gx-ventabg":"NUR211_Module1.html#gx-ventabg","elim-abg-practice":"NUR211_Module1.html#elim-abg-practice","m3-abgquiz":"NUR211_Module1.html#m3-abgquiz","gx-airway":"NUR211_Module1.html#gx-airway","gx-ett":"NUR211_Module1.html#gx-ett","gx-vent":"NUR211_Module1.html#gx-vent","gx-ventcare":"NUR211_Module1.html#gx-ventcare","gx-wean":"NUR211_Module1.html#gx-wean","lg-ards":"NUR211_Module1.html#lg-ards","ch-pneumo":"NUR211_Module1.html#ch-pneumo","ch-flail":"NUR211_Module1.html#ch-flail","ch-tube":"NUR211_Module1.html#ch-tube","ch-thora":"NUR211_Module1.html#ch-thora","ch-surgery":"NUR211_Module1.html#ch-surgery","lg-bpd":"NUR211_Module1.html#lg-bpd","lg-epi":"NUR211_Module1.html#lg-epi","lg-rsv":"NUR211_Module1.html#lg-rsv","lg-priority":"NUR211_Module1.html#lg-priority","cvad-basics":"NUR211_Module1.html#cvad-basics","cvad-nontunneled":"NUR211_Module1.html#cvad-nontunneled","cvad-dialysis":"NUR211_Module1.html#cvad-dialysis","cvad-longterm":"NUR211_Module1.html#cvad-longterm","cvad-infection":"NUR211_Module1.html#cvad-infection","cvad-emergencies":"NUR211_Module1.html#cvad-emergencies","cvad-teaching":"NUR211_Module1.html#cvad-teaching","profk":"NUR211_Module1.html#profk","skynotes-211-basics":"NUR211_Module1.html#skynotes-211-basics","skynotes-211-airway":"NUR211_Module1.html#skynotes-211-airway","skynotes-211-ards":"NUR211_Module1.html#skynotes-211-ards","skynotes-211-chest":"NUR211_Module1.html#skynotes-211-chest","skynotes-211-peds":"NUR211_Module1.html#skynotes-211-peds","skynotes-211-cvad":"NUR211_Module1.html#skynotes-211-cvad","skynotes-211-priority":"NUR211_Module1.html#skynotes-211-priority","skynotes-211-meds":"NUR211_Module1.html#skynotes-211-meds","skynotes-211-review":"NUR211_Module1.html#skynotes-211-review","skynotes-211-strategy":"NUR211_Module1.html#skynotes-211-strategy","med-prev":"NUR211_Medications.html#med-prev","med-propofol":"NUR211_Medications.html#med-propofol","med-dex":"NUR211_Medications.html#med-dex","med-midazolam":"NUR211_Medications.html#med-midazolam","med-roc":"NUR211_Medications.html#med-roc","med-sux":"NUR211_Medications.html#med-sux","med-racepi":"NUR211_Medications.html#med-racepi","med-albuterol":"NUR211_Medications.html#med-albuterol","med-dexa":"NUR211_Medications.html#med-dexa","med-betameth":"NUR211_Medications.html#med-betameth","med-surfactant":"NUR211_Medications.html#med-surfactant","med-palivizumab":"NUR211_Medications.html#med-palivizumab","gx-meds":"NUR211_Medications.html#gx-meds","med-airway":"NUR211_Medications.html#med-airway","med-peaks":"NUR211_Medications.html#med-peaks","qr-lines-airway":"NUR211_QuickReference.html#qr-lines-airway","qr-vent-chest":"NUR211_QuickReference.html#qr-vent-chest","qr-labvalues":"NUR211_QuickReference.html#qr-labvalues","ch-master":"NUR211_MasterCharts.html#ch-master","ch-first":"NUR211_MasterCharts.html#ch-first","ch-acronyms":"NUR211_MasterCharts.html#ch-acronyms","guide-o2":"NUR211_Guides.html#guide-o2","guide-vent":"NUR211_Guides.html#guide-vent","guide-sounds":"NUR211_Guides.html#guide-sounds","guide-transfusion":"NUR211_Guides.html#guide-transfusion","guide-vent-modes":"NUR211_Guides.html#guide-vent-modes","guide-gases":"NUR211_Guides.html#guide-gases","guide-peds-airway":"NUR211_Guides.html#guide-peds-airway","op-masks":"NUR211_Guides.html#op-masks","op-nasal":"NUR211_Guides.html#op-nasal","op-pulseox":"NUR211_Guides.html#op-pulseox","op-hypox":"NUR211_Guides.html#op-hypox","op-acidbase":"NUR211_Guides.html#op-acidbase","op-etco2":"NUR211_Guides.html#op-etco2","op-nippv":"NUR211_Guides.html#op-nippv","op-intubation":"NUR211_Guides.html#op-intubation","op-vent":"NUR211_Guides.html#op-vent","op-volumeac":"NUR211_Guides.html#op-volumeac","op-highpressure":"NUR211_Guides.html#op-highpressure","op-pad":"NUR211_Guides.html#op-pad","op-nmb":"NUR211_Guides.html#op-nmb","op-weaning":"NUR211_Guides.html#op-weaning","op-trach":"NUR211_Guides.html#op-trach","op-ards":"NUR211_Guides.html#op-ards","op-chest":"NUR211_Guides.html#op-chest","op-cvp":"NUR211_Guides.html#op-cvp","op-pac":"NUR211_Guides.html#op-pac","op-blood":"NUR211_Guides.html#op-blood","mathdose":"NUR211_MedMath.html#mathdose","mathiv":"NUR211_MedMath.html#mathiv","mathbody":"NUR211_MedMath.html#mathbody","mathcardiac":"NUR211_MedMath.html#mathcardiac","m4math-drips":"NUR211_MedMath.html#m4math-drips","m4math-co-sv":"NUR211_MedMath.html#m4math-co-sv","m4math-hr-ef":"NUR211_MedMath.html#m4math-hr-ef","m4math-map-cpp":"NUR211_MedMath.html#m4math-map-cpp","m5math-cpp":"NUR211_MedMath.html#m5math-cpp","m4math-ci":"NUR211_MedMath.html#m4math-ci","m5math-rule1s":"NUR211_MedMath.html#m5math-rule1s","m5math-parkland":"NUR211_MedMath.html#m5math-parkland","mathfluid":"NUR211_MedMath.html#mathfluid","elim-abg":"NUR211_MedMath.html#elim-abg","ws-abg-chart":"NUR211_MedMath.html#ws-abg-chart","m5math-rome":"NUR211_MedMath.html#m5math-rome","m5math-abg-er":"NUR211_MedMath.html#m5math-abg-er","m3math-renal":"NUR211_MedMath.html#m3math-renal","m3math-dialysis":"NUR211_MedMath.html#m3math-dialysis","mm-gas":"NUR211_MedMath.html#mm-gas","mm-intake":"NUR211_MedMath.html#mm-intake","mm-recalc":"NUR211_MedMath.html#mm-recalc","fdar-guide":"NUR211_FDAR.html#fdar-guide","fdar":"NUR211_FDAR.html#fdar","tips":"NUR211_TestTips.html#tips","az-meds":"NUR211_MedGlossary.html#az-meds","az-index":"NUR211_AZ_Index.html#az-index"};
+const XLINK = {"u1-objectives":"NUR211_Module1.html#u1-objectives","u1-tips":"NUR211_Module1.html#u1-tips","em-abc":"NUR211_Module1.html#em-abc","em-survey":"NUR211_Module1.html#em-survey","ws-lungs":"NUR211_Module1.html#ws-lungs","submersion":"NUR211_Module1.html#submersion","burns-special":"NUR211_Module1.html#burns-special","anaph":"NUR211_Module1.html#anaph","shock-hypo":"NUR211_Module1.html#shock-hypo","shock-types":"NUR211_Module1.html#shock-types","ws-acls-arrest":"NUR211_Module1.html#ws-acls-arrest","ws-code-paths":"NUR211_Module1.html#ws-code-paths","ws-acls-brady":"NUR211_Module1.html#ws-acls-brady","ws-acls-tachy":"NUR211_Module1.html#ws-acls-tachy","m4-pe":"NUR211_Module1.html#m4-pe","m4-meds-anticoag":"NUR211_Module1.html#m4-meds-anticoag","mh-therapeutic-comm":"NUR211_Module1.html#mh-therapeutic-comm","gx-abg":"NUR211_Module1.html#gx-abg","gx-ventabg":"NUR211_Module1.html#gx-ventabg","elim-abg-practice":"NUR211_Module1.html#elim-abg-practice","m3-abgquiz":"NUR211_Module1.html#m3-abgquiz","gx-airway":"NUR211_Module1.html#gx-airway","gx-ett":"NUR211_Module1.html#gx-ett","gx-vent":"NUR211_Module1.html#gx-vent","gx-ventcare":"NUR211_Module1.html#gx-ventcare","gx-wean":"NUR211_Module1.html#gx-wean","lg-ards":"NUR211_Module1.html#lg-ards","ch-pneumo":"NUR211_Module1.html#ch-pneumo","ch-flail":"NUR211_Module1.html#ch-flail","ch-tube":"NUR211_Module1.html#ch-tube","ch-thora":"NUR211_Module1.html#ch-thora","ch-surgery":"NUR211_Module1.html#ch-surgery","lg-bpd":"NUR211_Module1.html#lg-bpd","lg-epi":"NUR211_Module1.html#lg-epi","lg-rsv":"NUR211_Module1.html#lg-rsv","lg-priority":"NUR211_Module1.html#lg-priority","cvad-basics":"NUR211_Module1.html#cvad-basics","cvad-nontunneled":"NUR211_Module1.html#cvad-nontunneled","cvad-dialysis":"NUR211_Module1.html#cvad-dialysis","cvad-longterm":"NUR211_Module1.html#cvad-longterm","cvad-infection":"NUR211_Module1.html#cvad-infection","cvad-emergencies":"NUR211_Module1.html#cvad-emergencies","cvad-teaching":"NUR211_Module1.html#cvad-teaching","cvad-piv":"NUR211_Module1.html#cvad-piv","profk":"NUR211_Module1.html#profk","skynotes-211-basics":"NUR211_Module1.html#skynotes-211-basics","skynotes-211-airway":"NUR211_Module1.html#skynotes-211-airway","skynotes-211-ards":"NUR211_Module1.html#skynotes-211-ards","skynotes-211-chest":"NUR211_Module1.html#skynotes-211-chest","skynotes-211-peds":"NUR211_Module1.html#skynotes-211-peds","skynotes-211-cvad":"NUR211_Module1.html#skynotes-211-cvad","skynotes-211-priority":"NUR211_Module1.html#skynotes-211-priority","skynotes-211-meds":"NUR211_Module1.html#skynotes-211-meds","skynotes-211-review":"NUR211_Module1.html#skynotes-211-review","skynotes-211-strategy":"NUR211_Module1.html#skynotes-211-strategy","med-prev":"NUR211_Medications.html#med-prev","med-propofol":"NUR211_Medications.html#med-propofol","med-dex":"NUR211_Medications.html#med-dex","med-midazolam":"NUR211_Medications.html#med-midazolam","med-roc":"NUR211_Medications.html#med-roc","med-sux":"NUR211_Medications.html#med-sux","med-racepi":"NUR211_Medications.html#med-racepi","med-albuterol":"NUR211_Medications.html#med-albuterol","med-dexa":"NUR211_Medications.html#med-dexa","med-betameth":"NUR211_Medications.html#med-betameth","med-surfactant":"NUR211_Medications.html#med-surfactant","med-palivizumab":"NUR211_Medications.html#med-palivizumab","gx-meds":"NUR211_Medications.html#gx-meds","med-airway":"NUR211_Medications.html#med-airway","med-peaks":"NUR211_Medications.html#med-peaks","qr-lines-airway":"NUR211_QuickReference.html#qr-lines-airway","qr-vent-chest":"NUR211_QuickReference.html#qr-vent-chest","qr-labvalues":"NUR211_QuickReference.html#qr-labvalues","ch-master":"NUR211_MasterCharts.html#ch-master","ch-first":"NUR211_MasterCharts.html#ch-first","ch-acronyms":"NUR211_MasterCharts.html#ch-acronyms","guide-o2":"NUR211_Guides.html#guide-o2","guide-vent":"NUR211_Guides.html#guide-vent","guide-sounds":"NUR211_Guides.html#guide-sounds","guide-transfusion":"NUR211_Guides.html#guide-transfusion","guide-vent-modes":"NUR211_Guides.html#guide-vent-modes","guide-gases":"NUR211_Guides.html#guide-gases","guide-peds-airway":"NUR211_Guides.html#guide-peds-airway","op-masks":"NUR211_Guides.html#op-masks","op-nasal":"NUR211_Guides.html#op-nasal","op-pulseox":"NUR211_Guides.html#op-pulseox","op-hypox":"NUR211_Guides.html#op-hypox","op-acidbase":"NUR211_Guides.html#op-acidbase","op-etco2":"NUR211_Guides.html#op-etco2","op-nippv":"NUR211_Guides.html#op-nippv","op-intubation":"NUR211_Guides.html#op-intubation","op-vent":"NUR211_Guides.html#op-vent","op-volumeac":"NUR211_Guides.html#op-volumeac","op-highpressure":"NUR211_Guides.html#op-highpressure","op-pad":"NUR211_Guides.html#op-pad","op-nmb":"NUR211_Guides.html#op-nmb","op-weaning":"NUR211_Guides.html#op-weaning","op-trach":"NUR211_Guides.html#op-trach","op-ards":"NUR211_Guides.html#op-ards","op-chest":"NUR211_Guides.html#op-chest","op-cvp":"NUR211_Guides.html#op-cvp","op-pac":"NUR211_Guides.html#op-pac","op-blood":"NUR211_Guides.html#op-blood","mathdose":"NUR211_MedMath.html#mathdose","mathiv":"NUR211_MedMath.html#mathiv","mathbody":"NUR211_MedMath.html#mathbody","mathcardiac":"NUR211_MedMath.html#mathcardiac","m4math-drips":"NUR211_MedMath.html#m4math-drips","m4math-co-sv":"NUR211_MedMath.html#m4math-co-sv","m4math-hr-ef":"NUR211_MedMath.html#m4math-hr-ef","m4math-map-cpp":"NUR211_MedMath.html#m4math-map-cpp","m5math-cpp":"NUR211_MedMath.html#m5math-cpp","m4math-ci":"NUR211_MedMath.html#m4math-ci","m5math-rule1s":"NUR211_MedMath.html#m5math-rule1s","m5math-parkland":"NUR211_MedMath.html#m5math-parkland","mathfluid":"NUR211_MedMath.html#mathfluid","elim-abg":"NUR211_MedMath.html#elim-abg","ws-abg-chart":"NUR211_MedMath.html#ws-abg-chart","m5math-rome":"NUR211_MedMath.html#m5math-rome","m5math-abg-er":"NUR211_MedMath.html#m5math-abg-er","m3math-renal":"NUR211_MedMath.html#m3math-renal","m3math-dialysis":"NUR211_MedMath.html#m3math-dialysis","mm-gas":"NUR211_MedMath.html#mm-gas","mm-intake":"NUR211_MedMath.html#mm-intake","mm-recalc":"NUR211_MedMath.html#mm-recalc","fdar-guide":"NUR211_FDAR.html#fdar-guide","fdar":"NUR211_FDAR.html#fdar","tips":"NUR211_TestTips.html#tips","az-meds":"NUR211_MedGlossary.html#az-meds","az-index":"NUR211_AZ_Index.html#az-index"};
 
 
 const MODULE = {
